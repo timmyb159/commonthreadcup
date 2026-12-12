@@ -7,3 +7,5 @@ Website for The Common Thread Cup (commonthreadcup.com), hosted on Netlify.
 - Votes are collected by Netlify Forms (form name `vote`).
 
 Every push to `main` deploys automatically once Netlify is linked to this repo.
+
+Live at https://commonthreadcup.com
