@@ -9,3 +9,5 @@ Website for The Common Thread Cup (commonthreadcup.com), hosted on Netlify.
 Every push to `main` deploys automatically once Netlify is linked to this repo.
 
 Live at https://commonthreadcup.com
+
+To change the site, edit index.html and push to main.
