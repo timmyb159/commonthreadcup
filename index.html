@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Common Thread Cup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE friendly invitation for a group of golf buddies, plus a scannable destination guide
+   IDEA the event's own program and scorecard, in the logo's navy and copper
+   PICTURE the logo up top, then a drawn invite-wave diagram (6 to 16 to 36 to 48) and a weekend scorecard
+   COLOUR white paper, navy ink #14223a, copper #b8733f accent, pale copper tint for bands
+   TYPE Cinzel for headings (matches the logo lettering) + Barlow text, Barlow Condensed for figures
+   LAYOUT sticky two-tab nav (The Cup / Destinations); overview runs as bands; phone stacks everything */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1422);--ink:light-dark(#14223a,#e7ebf2);--soft:light-dark(#566176,#a7b0c0);--rule:light-dark(#e3dcd3,#26324a);--navy:#14223a;--cu:#b8733f;--cu2:light-dark(#9a5a2b,#e0a372);--tint:light-dark(#faf4ee,#151f33);--card:light-dark(#ffffff,#121b2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.08;margin:0;letter-spacing:-.01em}
+.band{padding:clamp(28px,4.5vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);display:flex;align-items:center;gap:6px;padding:8px max(5vw,16px);flex-wrap:wrap}
+nav .nm{color:#fff;font-family:Cinzel,serif;font-weight:700;font-size:15px;margin-right:auto;white-space:nowrap}
+nav a{color:#dfe5ef;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center}
+nav a[aria-current=true]{background:var(--cu);color:#fff}
+nav a:focus-visible,button:focus-visible,label:focus-within{outline:3px solid var(--cu);outline-offset:2px}
+.view[hidden]{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.logo{background:#fff;border-radius:14px;padding:clamp(8px,2vw,18px);box-shadow:0 1px 0 var(--rule)}
+.logo img{display:block;width:100%;height:auto}
+.hero h1{font-size:clamp(32px,4.4vw,50px);text-wrap:balance}
+.hero p{font-size:17px;max-width:56ch;margin:14px 0 0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.facts div{border-top:2px solid var(--cu);padding-top:8px}
+.facts b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:28px;line-height:1.1;white-space:nowrap}
+.facts span{font-size:14px;color:var(--soft)}
+.tint{background:var(--tint)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.sec h2{font-size:clamp(26px,3.2vw,38px);text-wrap:balance}
+.sec p{max-width:62ch}
+.fig{position:relative;min-height:330px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Barlow,sans-serif}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.day{background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.day header{background:var(--navy);color:#fff;padding:12px 14px}
+.day header b{font-family:Cinzel,serif;font-size:20px;display:block}
+.day header span{font-size:14px;color:#c9d1de}
+.day ul{list-style:none;margin:0;padding:6px 14px 14px}
+.day li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.day li:last-child{border-bottom:0}
+.day li em{font-style:normal;color:var(--cu2);font-weight:600;display:block;font-size:13px}
+.pts{display:flex;align-items:baseline;gap:8px;padding:10px 14px;margin-top:auto;border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
+.pts b{font-family:"Barlow Condensed",sans-serif;font-size:26px;color:var(--ink)}
+.score{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-size:15px}
+.score b{color:var(--cu2)}
+.need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.need div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.need h3{font-size:19px;margin-bottom:6px}
+.need p{margin:0;font-size:15px}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:20px}
+.plist{border:1px solid var(--rule);border-radius:12px;background:var(--card);padding:6px 14px 10px}
+.plist h3{font-size:18px;padding:10px 0 4px}
+.opt{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.opt:last-child{border-bottom:0}
+.opt input{width:20px;height:20px;accent-color:var(--cu);flex:none}
+.opt .t{flex:1}
+.opt .c{font-size:14px;color:var(--soft);white-space:nowrap}
+.opt .rank{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;color:var(--cu2);width:1.4em;text-align:center;flex:none}
+.out{margin-top:18px;background:var(--navy);color:#fff;border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.out p{margin:0;white-space:pre-line;font-size:15px}
+button{font:600 16px Barlow,sans-serif;background:var(--cu);color:#fff;border:0;border-radius:99px;padding:10px 20px;min-height:44px;cursor:pointer}
+button.ghost{background:transparent;border:1px solid #8b97ab}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.fields label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.fields input{font:16px Barlow,sans-serif;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+@media(max-width:600px){.fields{grid-template-columns:minmax(0,1fr)}}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.small{font-size:14px;color:var(--soft)}
+.link{color:var(--cu2);font-weight:600}
+/* destination guide */
+.dtop h1{font-size:clamp(30px,4vw,44px);text-wrap:balance;max-width:24ch}
+.dtop .lead{max-width:70ch;margin:12px 0 0}
+.plan{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;padding:0;list-style:none;font-size:15px}
+.plan b{color:var(--cu2)}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.jump a{color:#fff;background:var(--navy);font-weight:600;padding:8px 16px;border-radius:99px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.month{border-top:1px solid var(--rule)}
+.month h2.secm{font-size:clamp(26px,3.2vw,36px)}
+.month .intro{max-width:72ch;margin:8px 0 18px;color:var(--soft)}
+.month .intro b{color:var(--ink)}
+.mchart{background:var(--navy);color:#fff;border-radius:12px;padding:18px clamp(12px,2vw,22px);margin-bottom:22px}
+.mchart h3{font-family:Barlow,sans-serif;font-weight:600;font-size:20px}
+.mchart p{margin:4px 0 12px;font-size:14px;color:#c9d1de}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em;align-items:center;gap:12px;padding:7px 0;border-top:1px solid rgba(255,255,255,.14)}
+.row .nm2{font-weight:600;font-size:15px}
+.track{position:relative;height:16px}
+.track i{position:absolute;top:5px;height:6px;border-radius:3px;background:#8e9bb3}
+.track i.rec{background:var(--cu)}
+.row .v{font-size:14px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em;gap:12px;font-size:13px;color:#c9d1de}
+.axis div{position:relative;height:18px}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card header{background:var(--tint);padding:14px 16px;border-bottom:1px solid var(--rule)}
+.card.rec header{background:var(--navy);color:#fff}
+.card h3{font-size:24px}
+.card .sub{font-size:14px;color:var(--soft);margin-top:4px}
+.card.rec .sub{color:#c9d1de}
+.pill{display:inline-block;margin-top:8px;background:var(--cu);color:#fff;font-weight:600;font-size:13px;padding:2px 10px;border-radius:99px}
+.pill.lit{background:light-dark(#14223a,#e7ebf2);color:light-dark(#fff,#14223a)}
+.card.rec .pill.lit{background:#fff;color:#14223a}
+.cost{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.cost .big{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:30px;white-space:nowrap}
+.cost small{font-size:13px;color:var(--soft);text-align:right}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:7px 16px;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{width:7.2em;font-weight:600;color:var(--soft);font-size:14px;padding-right:4px}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-size:13px;color:var(--soft);padding:10px 8px;border-bottom:1px solid var(--rule)}
+.split b{display:block;font-size:16px;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.watch{padding:10px 16px 14px;font-size:14px;margin-top:auto}
+.foot ul{margin:0;padding-left:18px;max-width:90ch;color:var(--soft);font-size:14px}
+.foot li{margin:4px 0}
+.foot h2{font-size:24px;margin-bottom:8px}
+@media(max-width:900px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero,.two,.picks{grid-template-columns:minmax(0,1fr)}.need{grid-template-columns:minmax(0,1fr)}.out{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.days{grid-template-columns:minmax(0,1fr)}.row,.axis{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 6.6em;gap:8px}.row .nm2{font-size:14px}td:first-child{width:6.2em}nav .nm{display:none}}
+@media print{nav{display:none}.view[hidden]{display:block}.card,.day{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav aria-label="Pages"><span class="nm">The Common Thread Cup</span><a href="#cup" id="tab-cup">The Cup</a><a href="#destinations" id="tab-dest">Destinations</a></nav>
+
+<main id="view-cup" class="view">
+<section class="band"><div class="wrap hero">
+<div class="logo"><img src="logo.jpg" alt="The Common Thread Cup logo: a copper ribbon looping around a flagstick and golf ball" width="900" height="600"></div>
+<div>
+<h1>48 guys. Two teams. One weekend of golf in spring 2027.</h1>
+<p>The Common Thread Cup is a Ryder Cup style weekend where you'll know a few guys walking in and leave with a lot more. Before we lock in a place, look at the destinations and vote on which ones you'd go for.</p>
+<div class="facts">
+<div><b>48</b><span>players, 2 teams of 24</span></div>
+<div><b>3 nights</b><span>Thursday to Sunday</span></div>
+<div><b>May or June</b><span>early in the month, 2027</span></div>
+<div><b>$870-2,400</b><span>est. per person before airfare</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="band tint sec"><div class="wrap two">
+<div>
+<h2>The common thread: everyone is one invite from everyone else</h2>
+<p>It starts with a core group of six, who invite ten friends. Each of those ten invites two more, and the first 12 guys to say yes in wave 3 each get one invite of their own. That gets us to 48 in four waves, and every guy on the roster is connected to the rest by a short chain of friends.</p>
+<p class="small">An invite is a seat that belongs to whoever holds it: if your guy can't make it, you invite someone else.</p>
+</div>
+<div class="fig" id="wave" role="img" aria-label="Invite waves: 6 players after wave 1, 16 after wave 2, 36 after wave 3 and 48 after wave 4"><svg></svg></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>The weekend</h2>
+<p>Everything is net match play off handicaps, so a 20 can beat a 5. Every match is worth a point, and a halved match is worth half.</p>
+<p>Each team is split into 4 flights of 6 golfers by handicap. Friday's matches are drawn at random from the 6 golfers in a flight, and uneven matches get balanced with strokes. For the Friday evening par 3, teams are redrawn so everyone gets a new partner. For Saturday singles, both teams list their players by handicap and get matched up in order, lowest against lowest. It's a little less Ryder Cup, but it makes for the closest, most fun matches on the course.</p>
+<div class="days">
+<div class="day"><header><b>Thursday</b><span>Arrive</span></header><ul>
+<li><em>Afternoon</em>Optional round for early arrivals</li>
+<li><em>Evening</em>Captains are picked and we have a welcome dinner</li>
+<li><em>Night</em>Live team draft, with a draft card and fun fact for every player</li></ul></div>
+<div class="day"><header><b>Friday</b><span>Team day</span></header><ul>
+<li><em>Round 1, front nine</em>2-man scramble: both hit every shot, pick the better one, and both play from there until the ball is holed</li>
+<li><em>Round 1, back nine</em>Shamble: both drive, pick the better drive, then each plays his own ball into the hole; the better net score counts</li>
+<li><em>Evening</em>Par 3 course, two-man scramble with a new partner</li></ul>
+<div class="pts"><b>36</b>points (24 + 12 on the par 3)</div></div>
+<div class="day"><header><b>Saturday</b><span>Singles</span></header><ul>
+<li><em>Round 2</em>24 head-to-head singles matches, paired by handicap: both teams' lists lined up, 1 against 1 down to 24 against 24</li>
+<li><em>Night</em>Closing dinner and the Cup handed to the winners</li></ul>
+<div class="pts"><b>24</b>points</div></div>
+<div class="day"><header><b>Sunday</b><span>Head home</span></header><ul>
+<li><em>Morning</em>Flights home. If Friday's par 3 can't happen, a quick unscored one Sunday morning for anyone with a late flight</li></ul>
+<div class="pts"><b>0</b>points</div></div>
+</div>
+<div class="score"><span><b>60 points</b> in all</span><span><b>30.5</b> wins the Cup</span><span>A tie goes to a captains' playoff</span><span>Live leaderboard on your phone all weekend</span></div>
+</div></section>
+
+<section class="band tint sec"><div class="wrap">
+<h2>What you'll need</h2>
+<div class="need">
+<div><h3>A handicap</h3><p>Everyone plays off an official index (GHIN in the US, Golf Canada up north). No index yet? Sign up this winter and post a few rounds before the trip.</p></div>
+<div><h3>A deposit</h3><p>About $250 to hold your spot, collected in early spring. The final amount and dates depend on the lodging and course terms we land.</p></div>
+<div><h3>A few days</h3><p>Thursday to Sunday in early May or early June 2027, depending on where we go. Total cost runs about $870 to $2,400 before airfare.</p></div>
+</div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>Where should we go? Vote for your top three</h2>
+<p>There are seven early-May options and six for early June. Tap up to three in the order you like them, add your name and any dates that don't work, and submit your vote. <a class="link" href="#destinations">See every destination in detail</a>.</p>
+<div class="picks" id="picks"></div>
+<form class="vote" name="vote" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="vote">
+<input type="hidden" name="form-name" value="vote">
+<p hidden><label>Leave this empty <input name="bot-field"></label></p>
+<input type="hidden" name="pick1" id="pick1"><input type="hidden" name="pick2" id="pick2"><input type="hidden" name="pick3" id="pick3">
+<div class="fields">
+<label for="vname">Your name<input id="vname" name="name" required autocomplete="name"></label>
+<label for="vdates">Dates that don't work for you (optional)<input id="vdates" name="dates" placeholder="e.g. Apr 29 to May 2"></label>
+</div>
+<div class="out"><p id="msg">Pick up to three destinations above.</p><div class="btns"><button type="submit" id="send">Submit my vote</button><button type="button" class="ghost" id="reset">Clear</button></div></div>
+<p class="small" id="copied" aria-live="polite"></p>
+</form>
+</div></section>
+</main>
+
+<main id="view-dest" class="view" hidden>
+<section class="band dtop"><div class="wrap">
+<h1>Destination guide: Scottsdale leads early May, Bend leads early June</h1>
+<p class="lead">Every option fits the weekend: optional Thursday round, Friday team round then an evening par 3, Saturday singles. The desert works in early May and is too hot by June. The mountain and northern picks are at their best in June. Four places have a lit par 3, and three of those are in May.</p>
+<ul class="plan">
+<li><b>Early May:</b> Thu Apr 29 to Sun May 2, 2027 (May 6 to 9 runs into Mother's Day)</li>
+<li><b>Early June:</b> Thu June 3 to Sun June 6, 2027</li>
+<li><b>Deposit:</b> about $250, early spring</li>
+</ul>
+<div class="jump"><a href="#destinations" data-go="may">Early May options (7)</a><a href="#destinations" data-go="june">Early June options (6)</a></div>
+</div></section>
+<section class="band month" id="may"><div class="wrap">
+<h2 class="secm">Early May: the desert and the South</h2>
+<p class="intro">Sunset is between about 7:15 and 8:15 PM, so the par 3 matters more in May. <b>Scottsdale, Las Vegas and Palm Springs have lit par 3 courses</b> and can play after dark; the rest need a shotgun around 5 PM.</p>
+<div class="mchart"><h3>Estimated cost per person, excluding airfare</h3><p>Golf, lodging, ground transport and a shared food and drink fund for 3 nights. Bar = low to high estimate. Copper = recommended. * = lit par 3.</p><div id="bars-may"></div><div class="axis"><div></div><div class="ticks"></div><div></div></div></div>
+<div class="cards" id="cards-may"></div>
+</div></section>
+<section class="band month" id="june"><div class="wrap">
+<h2 class="secm">Early June: the mountains, the coast and the north</h2>
+<p class="intro">Sunset is between about 8:25 and 9:20 PM, so a 6 PM shotgun on 9 holes finishes in daylight. <b>San Diego's Mission Bay is the only lit option</b> in this group, and its lights run seasonally.</p>
+<div class="mchart"><h3>Estimated cost per person, excluding airfare</h3><p>Golf, lodging, ground transport and a shared food and drink fund for 3 nights. Bar = low to high estimate. Copper = recommended. * = lit par 3.</p><div id="bars-june"></div><div class="axis"><div></div><div class="ticks"></div><div></div></div></div>
+<div class="cards" id="cards-june"></div>
+</div></section>
+<section class="band foot"><div class="wrap">
+<h2>Good to know</h2>
+<ul>
+<li>Costs are estimates from published and operator-quoted green fees and typical rental rates for each month. Fields Ranch, Torrey Pines, Black Desert and Pinehurst package prices are estimates; group quotes come next.</li>
+<li>48 players is 12 foursomes. Each Friday and Saturday course needs a block of back-to-back tee times or a shotgun. For early May, tee times and lodging get locked by January 2027; for June, by February.</li>
+<li>Lodging assumes shared rental homes or condos at about 2 guys per bedroom. Private rooms for everyone would add roughly $150 to $400 per person.</li>
+<li>Myrtle Beach is a cheap East Coast fallback for either month.</li>
+</ul>
+</div></section>
+</main>
+
+<script>
+{
+const D=[
+{n:'Bend / Sunriver, OR',s:'High desert resort town, 30 golf courses',rec:true,lo:900,hi:1450,golf:'$350-560',lodge:'$270-540',fun:'$280-350',
+thu:'Sunriver Meadows or Woodlands',fri:'Crosswater (Sunriver)',p3:'Caldera Links, 9 holes, 5-10 min from Crosswater',sat:'Tetherow or Juniper Preserve (Nicklaus)',
+lit:'No lights; sunset about 8:45 PM',stay:'5 or 6 Sunriver vacation homes with 8 to 10 beds each, or Sunriver Lodge rooms',fly:'Redmond (RDM), 25-40 min; Portland backup, 3 hr',wx:'About 70F, dry, chilly nights',
+extra:'Deschutes River float, Bend brewery crawl, team dinner at the lodge',watch:'RDM is regional, so East Coast and Canadian players connect through SEA, SFO, DEN or SLC.'},
+{n:'Big Cedar Lodge, MO',s:'Ozarks lake resort near Branson',lo:1400,hi:1900,golf:'$650-750',lodge:'$450-850',fun:'$300',
+thu:'Mountain Top (13 holes, walking) or Ozarks National',fri:'Buffalo Ridge',p3:'Top of the Rock, 9-hole Nicklaus par 3 with a bar at holes 1 and 9, about 10 min away',sat:'Payne\'s Valley (Tiger Woods design)',
+lit:'No lights; sunset about 8:05 PM, so plan a 5 PM shotgun',stay:'Big Cedar cabins and lodges on Table Rock Lake; cheaper Branson condos 15 min away',fly:'Springfield (SGF), 1 hr',wx:'About 77F, mild',
+extra:'Lake boats, cave tours, Buffalo Bar after the par 3',watch:'The best unlit par 3 night and central for the East and South, but the longest trip for the West Coast core and the priciest golf.'},
+{n:'Lake Tahoe, NV-CA',s:'North shore base at Incline Village',lo:1150,hi:1750,golf:'$570-710',lodge:'$330-660',fun:'$250-380',
+thu:'Old Greenwood or Grays Crossing (Truckee)',fri:'Incline Village Championship',p3:'Incline Village Mountain Course, executive and mostly par 3s, 5 min away',sat:'Edgewood Tahoe, on the lake (45 min drive)',
+lit:'No lights; sunset about 8:25 PM',stay:'Large lake-area rental homes in Incline Village; casino hotels at Stateline for the Saturday night',fly:'Reno (RNO), 45 min',wx:'About 68F, cool mornings, 6,300 ft',
+extra:'Casinos, boat day on the lake, beaches',watch:'Edgewood alone is $325 to $395. The north and south shores are 45 min apart, so the Saturday drive is long.'},
+{n:'Coeur d\'Alene, ID',s:'Lake town in north Idaho',lo:900,hi:1300,golf:'$360-450',lodge:'$270-510',fun:'$270-340',
+thu:'The Links or Stoneridge',fri:'Coeur d\'Alene Resort (floating green)',p3:'Ponderosa Springs, basic 9-hole par 3, about 10 min away',sat:'Circling Raven (30 min south)',
+lit:'No lights; sunset about 8:50 PM',stay:'Resort tower rooms, lake rental homes and cabins',fly:'Spokane (GEG), 45 min',wx:'About 73F, dry',
+extra:'Lake cruise, boat rentals, walkable downtown bars',watch:'Cheapest option, but the par 3 is walk-in only and would need a special arrangement for 48 players.'},
+{n:'St. George, UT',s:'Red-rock desert golf near Zion National Park',lo:870,hi:1350,golf:'$380-520',lodge:'$240-480',fun:'$250-350',
+thu:'Coral Canyon',fri:'Sand Hollow Championship (Hurricane)',p3:'Sand Hollow Wee Course, southern Utah\'s only par 3 course, same property',sat:'Black Desert (Tom Weiskopf, hosts PGA and LPGA Tour events)',
+lit:'No lights; sunset about 8:15 PM',stay:'Large vacation homes with pools in St. George and the Sand Hollow resort community; Black Desert Resort hotel',fly:'St. George (SGU), 20-30 min, limited nonstops; Las Vegas (LAS), 2 hr',wx:'About 85F, dry',
+extra:'Zion day trip, pool parties at the rental homes, Sand Hollow reservoir',watch:'Among the cheapest May options, with big rental homes and a Tour-venue finale. Spring is high season, so book early; Black Desert ran $275 for resort guests and $350 public in 2025.'},
+{n:'Pinehurst, NC',s:'The home of American golf, in the North Carolina Sandhills',lo:1500,hi:2400,golf:'$700-1,000',lodge:'$500-950',fun:'$300-450',
+thu:'Pinehurst No. 1, 3 or 5 (open to non-guests) or Southern Pines',fri:'Pinehurst No. 4 or No. 8',p3:'The Cradle, 9-hole par 3 next to the resort clubhouse ($65)',sat:'Pinehurst No. 2 (US Open host) or Tobacco Road',
+lit:'No lights; sunset about 8:05 PM, so plan a 5 PM shotgun',stay:'Pinehurst Resort stay-and-play packages (required for most resort courses), or village rental homes with Mid Pines, Pine Needles and Tobacco Road',fly:'Raleigh-Durham (RDU), 1.5 hr; Charlotte (CLT), 2 hr',wx:'About 80F, spring peak season',
+extra:'Pinehurst Brewing, The Deuce bar, Thistle Dhu putting course, walkable village',watch:'The most history and the best par 3 setting of the ten, but a long trip for the West Coast core, May is peak-season pricing, and No. 2 adds a surcharge.'},
+{n:'Forest Dunes, MI',s:'Northern Michigan resort in the woods near Roscommon',lo:1170,hi:1630,golf:'$560-620',lodge:'$360-660',fun:'$250-350',
+thu:'The Dunes Course or a Grayling-area course',fri:'The Loop (Tom Doak, reversible, plays a different way each day)',p3:'Bootlegger, 10-hole walking short course with music, on site ($60)',sat:'Forest Dunes (Tom Weiskopf)',
+lit:'No lights; sunset about 9:20 PM, the latest of the ten',stay:'On-site lodge and cottages, plus Higgins Lake and Houghton Lake rental homes 20-30 min away',fly:'Traverse City (TVC), 1.5 hr; Detroit (DTW), 3 hr',wx:'About 72F, mild',
+extra:'Resort bar and fire pits, lake houses, Au Sable River float',watch:'Great golf and long June evenings, but remote, with a 3-hour drive from Detroit for most flights.'},
+{n:'Omni PGA Frisco, TX',s:'PGA of America headquarters resort north of Dallas',lit2:true,lo:1100,hi:1760,golf:'$550-740',lodge:'$300-670',fun:'$250-350',
+thu:'Cowboys Golf Club (Grapevine, 30 min) or Topgolf lounge and simulators on site',fri:'Fields Ranch West (Beau Welling)',p3:'The Swing, 10-hole lighted short course on the resort, steps from the clubhouse',sat:'Fields Ranch East (Gil Hanse, PGA Championship host)',
+lit:'Yes. The Swing is fully lit, so the par 3 can run after dark',stay:'Omni PGA Frisco rooms and multi-bedroom ranch houses on property; cheaper Frisco rentals and hotels 10 min away',fly:'Dallas-Fort Worth (DFW) or Love Field (DAL), 30 min',wx:'About 82F, peak season for spring storms',
+extra:'PGA District bars and restaurants on site, Frisco and Dallas nightlife',watch:'The only option with big-event courses, a lit par 3 and a mega-hub airport. Storms are the weather risk, and resort group rates are built for 12 to 36 golfers, so 48 needs a custom quote.'},
+{n:'San Diego, CA',s:'Beach city base in Pacific Beach or Mission Beach',lit2:true,lo:1200,hi:1800,golf:'$450-650',lodge:'$450-750',fun:'$300-400',
+thu:'Balboa Park or Riverwalk',fri:'Torrey Pines North or South',p3:'Mission Bay, 18-hole executive (mostly par 3s), 15 min from Torrey Pines',sat:'Maderas or Aviara',
+lit:'Yes, Mission Bay has lights (run seasonally; confirm for June)',stay:'Large beach rental houses in Pacific Beach and Mission Beach; hotel blocks downtown',fly:'San Diego (SAN), 15-25 min',wx:'About 68F, overcast mornings (June gloom)',
+extra:'Pacific Beach bars, Gaslamp Quarter, a Padres game, beach days',watch:'Best nightlife and easiest flights from the West Coast. Booking 12 tee times in a row at Torrey Pines is very hard, so plan on a tour operator or a backup course.'},
+{n:'Bandon Dunes, OR',s:'Walking-only links resort on the southern Oregon coast',lo:1750,hi:2250,golf:'$850-900',lodge:'$525-900',fun:'$375-450',
+thu:'Old Macdonald or Bandon Trails',fri:'Pacific Dunes',p3:'Shorty\'s (19 holes) or Bandon Preserve (13), on site',sat:'Bandon Dunes',
+lit:'No lights; sunset about 8:50 PM',stay:'Resort lodge rooms and 4-bedroom cottages only',fly:'North Bend (OTH), 30 min, few flights; Eugene or Medford, 2.5-3 hr',wx:'About 62F and windy',
+extra:'Resort pubs; nothing else nearby',watch:'The bucket-list golf choice, with $375 peak green fees and caddies extra. Walking only, which can be tough for a mixed group.'},
+{n:'Scottsdale, AZ',s:'Desert golf capital, after the winter high season',rec:true,lit2:true,lo:920,hi:1500,golf:'$350-560',lodge:'$270-540',fun:'$300-400',
+thu:'Grayhawk (Raptor) or We-Ko-Pa',fri:'Talking Stick (O\'odham course)',p3:'Grass Clippings at Rolling Hills, Tempe: all 18 holes lit, plays as a par 3 course at night, about 15 min away',sat:'TPC Scottsdale Stadium (WM Phoenix Open, 16th hole)',
+lit:'Yes. Grass Clippings is open until 11 PM, midnight on weekends',stay:'Large Scottsdale rental homes with pools; Old Town hotel blocks',fly:'Phoenix (PHX), 20-30 min, a major hub',wx:'About 92F, dry',
+extra:'Old Town Scottsdale bars, pool days, a Diamondbacks game',watch:'A big hub airport, Tour golf, a lit par 3 and off-season prices. Later in May turns properly hot, so keep it to the first week.'},
+{n:'Las Vegas, NV',s:'Strip or Summerlin base',lit2:true,lo:980,hi:1560,golf:'$380-560',lodge:'$250-500',fun:'$350-500',
+thu:'Angel Park (Mountain course)',fri:'TPC Las Vegas (Summerlin)',p3:'Cloud 9 at Angel Park, lit par 3 short course, about 10 min from TPC Las Vegas',sat:'Las Vegas Paiute (Wolf) or Bali Hai on the Strip',
+lit:'Yes. Cloud 9 is lit for night play',stay:'A Strip hotel room block, or large Summerlin rental homes with pools',fly:'Las Vegas (LAS), 15-25 min, the most nonstops of any option',wx:'About 87F, dry',
+extra:'The Strip, shows, sportsbooks, pool clubs',watch:'The easiest flights and nightlife on the list, but weekend hotel rates and resort fees jump, and gambling is not in the budget.'},
+{n:'Palm Springs, CA',s:'La Quinta and Indian Wells in the Coachella Valley',lit2:true,lo:870,hi:1360,golf:'$350-500',lodge:'$270-510',fun:'$250-350',
+thu:'Desert Willow (Firecliff)',fri:'Indian Wells Golf Resort (Players course)',p3:'The Lights at Indio, 18-hole lit par 3, about 15 min away',sat:'PGA West Stadium (Pete Dye)',
+lit:'Yes. The Lights at Indio is open until 10 PM',stay:'Big La Quinta and Palm Springs rental homes with pools; La Quinta and Indian Wells resort hotels',fly:'Palm Springs (PSP), 15-30 min, fewer flights after April; Ontario (ONT), 1.5 hr',wx:'About 93F, dry',
+extra:'Pool days at the rental houses, Palm Springs bars, aerial tramway',watch:'Off-season discounts and a lit par 3, but early May is warm, and Coachella and Stagecoach fill the valley in late April.'},
+];
+const MAY=['Scottsdale, AZ','Las Vegas, NV','Palm Springs, CA','St. George, UT','Omni PGA Frisco, TX','Big Cedar Lodge, MO','Pinehurst, NC'];
+const JUNE=['Bend / Sunriver, OR','Lake Tahoe, NV-CA','San Diego, CA','Coeur d\'Alene, ID','Forest Dunes, MI','Bandon Dunes, OR'];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lo=800,hi=2500,pct=v=>(v-lo)/(hi-lo)*100,f=v=>'$'+v.toLocaleString('en-US');
+const pick=names=>names.map(n=>D.find(d=>d.n===n)).filter(Boolean);
+const card=d=>`<article class="card${d.rec?' rec':''}"><header><h3>${d.n}</h3><div class="sub">${d.s}</div>${d.rec?'<span class="pill">Recommended</span> ':''}${d.lit2?'<span class="pill lit">Lit par 3</span>':''}</header>
+<div class="cost"><span class="big">${f(d.lo)}-${f(d.hi)}</span><small>per person, 3 nights,<br>excluding airfare</small></div>
+<div class="split"><div><b>${d.golf}</b>golf</div><div><b>${d.lodge}</b>lodging</div><div><b>${d.fun}</b>food, drink, rides</div></div>
+<table><tbody>
+<tr><td>Thu (optional)</td><td>${d.thu}</td></tr>
+<tr><td>Fri round</td><td>${d.fri}</td></tr>
+<tr><td>Fri par 3</td><td>${d.p3}</td></tr>
+<tr><td>Lit par 3?</td><td>${d.lit}</td></tr>
+<tr><td>Sat finale</td><td>${d.sat}</td></tr>
+<tr><td>Lodging</td><td>${d.stay}</td></tr>
+<tr><td>Fly into</td><td>${d.fly}</td></tr>
+<tr><td>Weather</td><td>${d.wx}</td></tr>
+<tr><td>Off course</td><td>${d.extra}</td></tr>
+</tbody></table>
+<div class="watch"><b>Watch out:</b> ${d.watch}</div></article>`;
+const bars=list=>[...list].sort((a,b)=>(a.lo+a.hi)-(b.lo+b.hi)).map(d=>`<div class="row"><div class="nm2">${d.n}${d.lit2?' *':''}</div><div class="track"><i class="${d.rec?'rec':''}" style="left:${pct(d.lo)}%;width:${pct(d.hi)-pct(d.lo)}%"></i></div><div class="v">${f(d.lo)}-${f(d.hi)}</div></div>`).join('');
+const ticks=[800,1200,1600,2000,2400].map(t=>`<span style="left:${pct(t)}%">${f(t)}</span>`).join('');
+for(const [k,names] of [['may',MAY],['june',JUNE]]){const L=pick(names);document.getElementById('bars-'+k).innerHTML=bars(L);document.getElementById('cards-'+k).innerHTML=L.map(card).join('');}
+for(const t of document.querySelectorAll('.ticks')){t.innerHTML=ticks;}
+
+/* picks */
+let sel=[];
+try{sel=JSON.parse(localStorage.getItem('ctc-picks')||'[]').filter(n=>D.some(d=>d.n===n)).slice(0,3)}catch(e){sel=[]}
+const pk=document.getElementById('picks'),msg=document.getElementById('msg');
+const group=(title,names)=>`<div class="plist"><h3>${title}</h3>${pick(names).map(d=>`<label class="opt"><input type="checkbox" value="${esc(d.n)}"><span class="t">${d.n}${d.lit2?' *':''}</span><span class="c">${f(d.lo)}-${f(d.hi)}</span><span class="rank"></span></label>`).join('')}</div>`;
+pk.innerHTML=group('Early May',MAY)+group('Early June',JUNE);
+const text=()=>sel.length?`Your vote:\n${sel.map((n,i)=>`${i+1}. ${n}`).join('\n')}`:'Pick up to three destinations above.';
+const sync=()=>{for(const b of pk.querySelectorAll('input')){const i=sel.indexOf(b.value);b.checked=i>-1;b.closest('label').querySelector('.rank').textContent=i>-1?i+1:'';b.disabled=i<0&&sel.length>=3;}msg.textContent=text();try{localStorage.setItem('ctc-picks',JSON.stringify(sel))}catch(e){}};
+pk.addEventListener('change',e=>{const v=e.target.value;if(e.target.checked){if(sel.length<3)sel.push(v)}else sel=sel.filter(n=>n!==v);sync();});
+document.getElementById('reset').addEventListener('click',()=>{sel=[];sync();});
+const vf=document.getElementById('vote');
+vf.addEventListener('submit',async e=>{e.preventDefault();const c=document.getElementById('copied');if(!sel.length){c.textContent='Pick at least one destination first.';return}
+['pick1','pick2','pick3'].forEach((id,i)=>document.getElementById(id).value=sel[i]||'');
+const btn=document.getElementById('send');btn.disabled=true;c.textContent='Sending...';
+try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(vf)).toString()});if(!r.ok)throw new Error(r.status);c.textContent='Thanks, your vote is in. You can vote again to change it; the latest one counts.';try{localStorage.setItem('ctc-voted','1')}catch(err){}}
+catch(err){c.textContent='That did not go through. Check your connection and try again.'}finally{btn.disabled=false}});
+sync();
+
+/* wave diagram */
+const fig=document.getElementById('wave'),svg=fig.querySelector('svg');
+const waves=[{w:'Wave 1',who:'the core group of 6',n:6,add:6},{w:'Wave 2',who:'the core invites 10',n:16,add:10},{w:'Wave 3',who:'each of those invites 2',n:36,add:20},{w:'Wave 4',who:'first 12 of wave 3 invite 1',n:48,add:12}];
+const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;const narrow=W<520;const left=narrow?96:175,right=W-56,top=26,rowH=(H-top-20)/waves.length;const cols=12,gap=3;const dot=Math.min(14,((right-left)-gap*(cols-1))/cols);let out='';let total=0;
+waves.forEach((v,i)=>{const y=top+i*rowH;out+=`<text x="0" y="${y+18}" font-size="15" font-weight="600" fill="var(--ink)">${v.w}</text><text x="0" y="${y+36}" font-size="13" fill="var(--soft)">${narrow?'+'+v.add:v.who}</text>`;
+const rows=Math.ceil(v.n/cols);for(let k=0;k<v.n;k++){const cx=left+(k%cols)*(dot+gap)+dot/2,cy=y+8+Math.floor(k/cols)*(dot+gap)+dot/2;const isNew=k>=total;out+=`<circle cx="${cx}" cy="${cy}" r="${dot/2}" fill="${isNew?'var(--cu)':'var(--navy)'}" ${isNew?'':'opacity=".85"'}${k===0?' stroke="var(--cu)" stroke-width="2"':''}></circle>`;}
+out+=`<text x="${W-4}" y="${y+22}" text-anchor="end" font-family="Barlow Condensed" font-weight="700" font-size="24" fill="var(--ink)">${v.n}</text>`;total=v.n;});
+out+=`<text x="${left}" y="${H-2}" font-size="13" fill="var(--soft)">Copper = new guys added in that wave</text>`;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=out;};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+/* routing */
+const route=()=>{const h=location.hash.replace('#','');const dest=h==='destinations'||h==='may'||h==='june';document.getElementById('view-cup').hidden=dest;document.getElementById('view-dest').hidden=!dest;document.getElementById('tab-cup').setAttribute('aria-current',String(!dest));document.getElementById('tab-dest').setAttribute('aria-current',String(dest));if(h==='may'||h==='june'){const el=document.getElementById(h);el&&el.scrollIntoView();}else window.scrollTo(0,0);draw();};
+window.addEventListener('hashchange',route);
+for(const a of document.querySelectorAll('[data-go]'))a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'});});
+route();
+}
+</script>
+</body>
+</html>
