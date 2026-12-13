@@ -82,7 +82,7 @@ def page(path, title, desc, body, active):
 </main>
 <footer class="site-foot"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/emblem-light.png" alt="" width="60" height="40"><span>The Common Thread Cup</span></a>
-<div>{"".join(f'<a href="{h}">{n}</a>' for h, n in NAV)}<a href="/vote/">Vote</a><a href="/credits/">Photo credits</a></div>
+<div>{"".join(f'<a href="{h}">{n}</a>' for h, n in NAV)}<a href="/vote/">Vote</a></div>
 <div>48 guys. Two teams. Spring 2027.</div>
 </div></footer>
 <script>
@@ -125,7 +125,7 @@ home = f"""<section class="hero"><div class="wrap">
 </div>
 </div></section>
 <section class="band dark sec"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
-<div><p class="kicker">Where should we go?</p><h2>Vote for your top three</h2><p class="soft">Pick up to three destinations and tell us which dates don't work for you.</p></div>
+<div><p class="kicker">Where should we go?</p><h2>Vote for your top three</h2><p class="soft">Pick up to three destinations and share any comments or other ideas.</p></div>
 <a class="btn" href="/vote/">Cast your vote</a>
 </div></section>
 <script>if(['#destinations','#may','#june'].includes(location.hash))location.replace('/destinations/');</script>"""
@@ -326,12 +326,12 @@ for lst in (MAY, JUNE):
 # ---------------- Vote ----------------
 def plist(title, lst):
     return (f'<div class="plist"><h3>{title}</h3>' + "".join(
-        f'<label class="opt"><input type="checkbox" value="{e(d["n"])}" data-slug="{d["slug"]}"><span class="t">{e(d["n"])}{" *" if d["lit2"] else ""}'
+        f'<label class="opt"><input type="checkbox" value="{e(d["n"])}" data-slug="{d["slug"]}"><span class="t">{e(d["n"])}'
         f'<a href="/destinations/{d["slug"]}/">details</a></span><span class="c">{rng(d)}</span><span class="rank"></span></label>' for d in lst) + "</div>")
 
 vote = f"""<section class="phead fhead"><div class="wrap">
 <h1>Where should we go?</h1>
-<p>Tap up to three destinations in order, add your name and any dates that don't work, then submit. * = lit par 3.</p>
+<p>Tap up to three destinations in order, add your name and any comments, then submit.</p>
 </div></section>
 <section class="band sec fteams"><div class="wrap">
 <div class="picks" id="picks">{plist("Mid-May", MAY)}{plist("Early June", JUNE)}</div>
@@ -341,7 +341,7 @@ vote = f"""<section class="phead fhead"><div class="wrap">
 <input type="hidden" name="pick1" id="pick1"><input type="hidden" name="pick2" id="pick2"><input type="hidden" name="pick3" id="pick3">
 <div class="fields">
 <label for="vname">Your name<input id="vname" name="name" required autocomplete="name"></label>
-<label for="vdates">Dates that don't work for you (optional)<input id="vdates" name="dates" placeholder="e.g. May 13 to 16"></label>
+<label for="vcomments">Comments, concerns, or other destination options (optional)<input id="vcomments" name="comments" placeholder="Anything we should know?"></label>
 </div>
 <div class="out"><p id="msg">Pick up to three destinations above.</p><div class="btns"><button class="btn" type="submit" id="send">Submit my vote</button><button type="button" class="btn ghost" id="reset">Clear</button></div></div>
 <p class="small" id="copied" aria-live="polite"></p>
