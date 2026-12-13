@@ -264,3 +264,4 @@ a{color:var(--cu2)}
 .credits ul{padding-left:18px}
 .fmt .fpts{font:700 22px "Barlow Condensed",sans-serif;color:var(--ink);margin:-2px 0 8px}
 @media(max-width:860px){.hero h1{font-size:min(7vw,44px)}.hero h1 span{white-space:nowrap}}
+@media(min-width:861px){.hero{min-height:calc(100vh - 64px - 94px);min-height:calc(100svh - 64px - 94px);display:flex;align-items:center}.hero .wrap{width:100%}}
