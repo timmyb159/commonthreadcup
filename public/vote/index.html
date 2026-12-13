@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vote | The Common Thread Cup</title>
+<meta name="description" content="Vote for your top three Common Thread Cup destinations.">
+<meta property="og:title" content="Vote | The Common Thread Cup">
+<meta property="og:description" content="Vote for your top three Common Thread Cup destinations.">
+<meta property="og:image" content="https://commonthreadcup.com/assets/logo.jpg">
+<link rel="icon" href="/assets/emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/emblem-light.png" alt="" width="60" height="40"><span>The Common Thread Cup</span></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/format/">The Format</a><a href="/destinations/">Destinations</a><a href="/join/">Join</a><a class="vote" href="/vote/" aria-current=page>Vote</a></nav>
+</div></header>
+<main>
+<section class="phead"><div class="wrap">
+<p class="kicker">Vote</p>
+<h1>Where should we go?</h1>
+<p>Tap up to three destinations in the order you like them, add your name and any dates that don't work, and submit your vote. * = lit par 3.</p>
+</div></section>
+<section class="band sec"><div class="wrap">
+<div class="picks" id="picks"><div class="plist"><h3>Early May</h3><label class="opt"><input type="checkbox" value="Scottsdale, AZ" data-slug="scottsdale"><span class="t">Scottsdale, AZ *<a href="/destinations/scottsdale/">details</a></span><span class="c">$920-$1,500</span><span class="rank"></span></label><label class="opt"><input type="checkbox" value="Las Vegas, NV" data-slug="las-vegas"><span class="t">Las Vegas, NV *<a href="/destinations/las-vegas/">details</a></span><span class="c">$980-$1,560</span><span class="rank"></span></label><label class="opt"><input type="checkbox" value="Palm Springs, CA" data-slug="palm-springs"><span class="t">Palm Springs, CA *<a href="/destinations/palm-springs/">details</a></span><span class="c">$870-$1,360</span><span class="rank"></span></label><label class="opt"><input type="checkbox" value="St. George, UT" data-slug="st-george"><span class="t">St. George, UT<a href="/destinations/st-george/">details</a></span><span class="c">$870-$1,350</span><span class="rank"></span></label><label class="opt"><input type="checkbox" value="Big Cedar Lodge, MO" data-slug="big-cedar"><span class="t">Big Cedar Lodge, MO<a href="/destinations/big-cedar/">details</a></span><span class="c">$1,400-$1,900</span><span class="rank"></span></label><label class="opt"><input type="checkbox" value="Pinehurst, NC" data-slug="pinehurst"><span class="t">Pinehurst, NC<a href="/destinations/pinehurst/">details</a></span><span class="c">$1,500-$2,400</span><span class="rank"></span></label></div><div class="plist"><h3>Early June</h3><label class="opt"><input type="checkbox" value="Bend / Sunriver, OR" data-slug="bend"><span class="t">Bend / Sunriver, OR<a href="/destinations/bend/">details</a></span><span class="c">$900-$1,450</span><span class="rank"></span></label><label class="opt"><input type="checkbox" value="Lake Tahoe, NV-CA" data-slug="lake-tahoe"><span class="t">Lake Tahoe, NV-CA<a href="/destinations/lake-tahoe/">details</a></span><span class="c">$1,150-$1,750</span><span class="rank"></span></label><label class="opt"><input type="checkbox" value="San Diego, CA" data-slug="san-diego"><span class="t">San Diego, CA *<a href="/destinations/san-diego/">details</a></span><span class="c">$1,200-$1,800</span><span class="rank"></span></label><label class="opt"><input type="checkbox" value="Coeur d&#x27;Alene, ID" data-slug="coeur-d-alene"><span class="t">Coeur d&#x27;Alene, ID<a href="/destinations/coeur-d-alene/">details</a></span><span class="c">$900-$1,300</span><span class="rank"></span></label><label class="opt"><input type="checkbox" value="Forest Dunes, MI" data-slug="forest-dunes"><span class="t">Forest Dunes, MI<a href="/destinations/forest-dunes/">details</a></span><span class="c">$1,170-$1,630</span><span class="rank"></span></label><label class="opt"><input type="checkbox" value="Bandon Dunes, OR" data-slug="bandon"><span class="t">Bandon Dunes, OR<a href="/destinations/bandon/">details</a></span><span class="c">$1,750-$2,250</span><span class="rank"></span></label></div></div>
+<form class="vote" name="vote" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="vote">
+<input type="hidden" name="form-name" value="vote">
+<p hidden><label>Leave this empty <input name="bot-field"></label></p>
+<input type="hidden" name="pick1" id="pick1"><input type="hidden" name="pick2" id="pick2"><input type="hidden" name="pick3" id="pick3">
+<div class="fields">
+<label for="vname">Your name<input id="vname" name="name" required autocomplete="name"></label>
+<label for="vdates">Dates that don't work for you (optional)<input id="vdates" name="dates" placeholder="e.g. Apr 29 to May 2"></label>
+</div>
+<div class="out"><p id="msg">Pick up to three destinations above.</p><div class="btns"><button class="btn" type="submit" id="send">Submit my vote</button><button type="button" class="btn ghost" id="reset">Clear</button></div></div>
+<p class="small" id="copied" aria-live="polite"></p>
+</form>
+<p class="small" style="margin-top:18px">Not sure yet? <a href="/destinations/">Compare all twelve destinations</a>.</p>
+</div></section>
+<script>
+{const pk=document.getElementById('picks'),msg=document.getElementById('msg');
+const all=[...pk.querySelectorAll('input')].map(i=>i.value);
+let sel=[];try{sel=JSON.parse(localStorage.getItem('ctc-picks')||'[]').filter(n=>all.includes(n)).slice(0,3)}catch(e){sel=[]}
+const q=new URLSearchParams(location.search).get('pick');if(q){const i=pk.querySelector(`input[data-slug="${CSS.escape(q)}"]`);if(i&&!sel.includes(i.value)&&sel.length<3)sel.push(i.value);}
+const text=()=>sel.length?`Your vote:\n${sel.map((n,i)=>`${i+1}. ${n}`).join('\n')}`:'Pick up to three destinations above.';
+const sync=()=>{for(const b of pk.querySelectorAll('input')){const i=sel.indexOf(b.value);b.checked=i>-1;b.closest('label').querySelector('.rank').textContent=i>-1?i+1:'';b.disabled=i<0&&sel.length>=3;}msg.textContent=text();try{localStorage.setItem('ctc-picks',JSON.stringify(sel))}catch(e){}};
+pk.addEventListener('change',e=>{const v=e.target.value;if(e.target.checked){if(sel.length<3)sel.push(v)}else sel=sel.filter(n=>n!==v);sync();});
+document.getElementById('reset').addEventListener('click',()=>{sel=[];sync();});
+const vf=document.getElementById('vote');
+vf.addEventListener('submit',async e=>{e.preventDefault();const c=document.getElementById('copied');if(!sel.length){c.textContent='Pick at least one destination first.';return}
+['pick1','pick2','pick3'].forEach((id,i)=>document.getElementById(id).value=sel[i]||'');
+const btn=document.getElementById('send');btn.disabled=true;c.textContent='Sending...';
+try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(vf)).toString()});if(!r.ok)throw new Error(r.status);c.textContent='Thanks, your vote is in. You can vote again to change it; the latest one counts.';}
+catch(err){c.textContent='That did not go through. Check your connection and try again.'}finally{btn.disabled=false}});
+sync();}
+</script>
+</main>
+<footer class="site-foot"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/emblem-light.png" alt="" width="60" height="40"><span>The Common Thread Cup</span></a>
+<div><a href="/">Home</a><a href="/format/">The Format</a><a href="/destinations/">Destinations</a><a href="/join/">Join</a><a href="/vote/">Vote</a></div>
+<div>48 guys. Two teams. Spring 2027.</div>
+</div></footer>
+<script>
+{const b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';});}
+</script>
+</body>
+</html>

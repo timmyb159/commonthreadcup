@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join | The Common Thread Cup</title>
+<meta name="description" content="How invites work for the Common Thread Cup, what you&#x27;ll need, and the dates.">
+<meta property="og:title" content="Join | The Common Thread Cup">
+<meta property="og:description" content="How invites work for the Common Thread Cup, what you&#x27;ll need, and the dates.">
+<meta property="og:image" content="https://commonthreadcup.com/assets/logo.jpg">
+<link rel="icon" href="/assets/emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/emblem-light.png" alt="" width="60" height="40"><span>The Common Thread Cup</span></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/format/">The Format</a><a href="/destinations/">Destinations</a><a href="/join/" aria-current=page>Join</a><a class="vote" href="/vote/">Vote</a></nav>
+</div></header>
+<main>
+<section class="phead"><div class="wrap">
+<p class="kicker">Join</p>
+<h1>Everyone is one invite from everyone else</h1>
+<p>The roster grows by invitation, so every guy knows a few people walking in.</p>
+</div></section>
+<section class="band sec"><div class="wrap two">
+<div>
+<h2>How the invites work</h2>
+<p>It starts with a core group of six, who invite two friends each. Each of those twelve invites two more, and the first 6 guys to say yes in wave 3 each get one invite of their own. That gets us to 48 in four waves, and every guy on the roster is connected to the rest by a short chain of friends.</p>
+<p class="small">An invite is a seat that belongs to whoever holds it: if your guy can't make it, you invite someone else.</p>
+</div>
+<div class="fig" id="wave" role="img" aria-label="Invite waves: 6 players after wave 1, 18 after wave 2, 42 after wave 3 and 48 after wave 4"><svg></svg></div>
+</div></section>
+<section class="band tint sec"><div class="wrap">
+<h2>What you'll need</h2>
+<div class="need">
+<div><h3>A handicap</h3><p>Everyone plays off an official index (GHIN in the US, Golf Canada up north). No index yet? Sign up this winter and post a few rounds before the trip.</p></div>
+<div><h3>A deposit</h3><p>About $250 to hold your spot, collected in early spring. The final amount and dates depend on the lodging and course terms we land.</p></div>
+<div><h3>A few days</h3><p>Thursday to Sunday in early May or early June 2027, depending on where we go. Total cost runs about $870 to $2,400 before airfare.</p></div>
+</div>
+</div></section>
+<section class="band dark sec"><div class="wrap">
+<h2>The dates we're looking at</h2>
+<div class="dates">
+<div><span class="kicker">Early May</span><b>Thu Apr 29 to Sun May 2, 2027</b><span class="small">May 6 to 9 runs into Mother's Day</span></div>
+<div><span class="kicker">Early June</span><b>Thu June 3 to Sun June 6, 2027</b><span class="small">Longer evenings for the par 3</span></div>
+</div>
+<p style="margin-top:22px"><a class="btn" href="/vote/">Vote and tell us which dates work</a></p>
+</div></section>
+<script>
+{const fig=document.getElementById('wave'),svg=fig.querySelector('svg');
+const waves=[{w:'Wave 1',who:'the core group of 6',n:6,add:6},{w:'Wave 2',who:'the core invites 2 each',n:18,add:12},{w:'Wave 3',who:'each of those invites 2',n:42,add:24},{w:'Wave 4',who:'first 6 of wave 3 invite 1',n:48,add:6}];
+const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;const narrow=W<520;const left=narrow?96:175,right=W-56,top=26,rowH=(H-top-20)/waves.length;const cols=12,gap=3;const dot=Math.min(14,((right-left)-gap*(cols-1))/cols);let out='';let total=0;
+waves.forEach((v,i)=>{const y=top+i*rowH;out+=`<text x="0" y="${y+18}" font-size="15" font-weight="600" fill="var(--ink)">${v.w}</text><text x="0" y="${y+36}" font-size="13" fill="var(--soft)">${narrow?'+'+v.add:v.who}</text>`;
+for(let k=0;k<v.n;k++){const cx=left+(k%cols)*(dot+gap)+dot/2,cy=y+8+Math.floor(k/cols)*(dot+gap)+dot/2;const isNew=k>=total;out+=`<circle cx="${cx}" cy="${cy}" r="${dot/2}" fill="${isNew?'var(--cu)':'var(--navy)'}" ${isNew?'':'opacity=".85"'}${k===0?' stroke="var(--cu)" stroke-width="2"':''}></circle>`;}
+out+=`<text x="${W-4}" y="${y+22}" text-anchor="end" font-family="Barlow Condensed" font-weight="700" font-size="24" fill="var(--ink)">${v.n}</text>`;total=v.n;});
+out+=`<text x="${left}" y="${H-2}" font-size="13" fill="var(--soft)">Copper = new guys added in that wave</text>`;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=out;};
+new ResizeObserver(draw).observe(fig);}
+</script>
+</main>
+<footer class="site-foot"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/emblem-light.png" alt="" width="60" height="40"><span>The Common Thread Cup</span></a>
+<div><a href="/">Home</a><a href="/format/">The Format</a><a href="/destinations/">Destinations</a><a href="/join/">Join</a><a href="/vote/">Vote</a></div>
+<div>48 guys. Two teams. Spring 2027.</div>
+</div></footer>
+<script>
+{const b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';});}
+</script>
+</body>
+</html>
