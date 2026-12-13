@@ -330,12 +330,11 @@ def plist(title, lst):
         f'<label class="opt"><input type="checkbox" value="{e(d["n"])}" data-slug="{d["slug"]}"><span class="t">{e(d["n"])}{" *" if d["lit2"] else ""}'
         f'<a href="/destinations/{d["slug"]}/">details</a></span><span class="c">{rng(d)}</span><span class="rank"></span></label>' for d in lst) + "</div>")
 
-vote = f"""<section class="phead"><div class="wrap">
-<p class="kicker">Vote</p>
+vote = f"""<section class="phead fhead"><div class="wrap">
 <h1>Where should we go?</h1>
-<p>Tap up to three destinations in the order you like them, add your name and any dates that don't work, and submit your vote. * = lit par 3.</p>
+<p>Tap up to three destinations in order, add your name and any dates that don't work, then submit. * = lit par 3.</p>
 </div></section>
-<section class="band sec"><div class="wrap">
+<section class="band sec fteams"><div class="wrap">
 <div class="picks" id="picks">{plist("Mid-May", MAY)}{plist("Early June", JUNE)}</div>
 <form class="vote" name="vote" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="vote">
 <input type="hidden" name="form-name" value="vote">
