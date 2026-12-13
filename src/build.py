@@ -132,11 +132,11 @@ home = f"""<section class="hero"><div class="wrap">
 page("/", None, "48 guys, two teams, one great weekend of golf. A Ryder Cup style golf trip in spring 2027.", home, "/")
 
 # ---------------- Format ----------------
-fmt = """<section class="phead"><div class="wrap">
-<h1>Modified Ryder Cup Rules</h1>
+fmt = """<section class="phead fhead"><div class="wrap">
+<h1>Modified Ryder Cup Format</h1>
 <p>Everything is net match play off handicaps. Every match is worth a point, and a halved match is worth half.</p>
 </div></section>
-<section class="band sec"><div class="wrap">
+<section class="band sec fteams"><div class="wrap">
 <h2>Teams and flights</h2>
 <p>Each team is split into 4 flights of 6 golfers by handicap. Friday's matches are drawn at random from the 6 golfers in a flight, and uneven matches get balanced with strokes. For the Friday evening par 3, teams are redrawn so everyone gets a new partner. For Saturday singles, both teams list their players by handicap and get matched up in order, lowest against lowest. It's a little less Ryder Cup, but it makes for the closest, most fun matches on the course.</p>
 <div class="days">
