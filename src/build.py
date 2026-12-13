@@ -18,8 +18,8 @@ HI_ALL = max(d["hi"] for d in D)
 e = html.escape
 money = lambda v: f"${v:,}"
 rng = lambda d: f"{money(d['lo'])}-{money(d['hi'])}"
-MONTH = {"may": "Early May", "june": "Early June"}
-DATES = {"may": "Thu Apr 29 to Sun May 2, 2027", "june": "Thu June 3 to Sun June 6, 2027"}
+MONTH = {"may": "Mid-May", "june": "Early June"}
+DATES = {"may": "Thu May 13 to Sun May 16, 2027", "june": "Thu June 3 to Sun June 6, 2027"}
 
 SIL = {
  "desert": ["M0,70 C40,60 80,62 120,55 C170,46 210,64 260,58 C310,52 350,40 400,48 L400,100 L0,100Z",
@@ -45,7 +45,7 @@ def art(terrain, cls="art", extra=""):
 def tags(d, month=True):
     t = []
     if month: t.append(f'<span class="tag">{MONTH[d["month"]]}</span>')
-    if d["rec"]: t.append('<span class="tag cu">Recommended</span>')
+    if d["rec"]: t.append('<span class="tag cu">Tim&rsquo;s Pick</span>')
     if d["lit2"]: t.append('<span class="tag lt">Lit par 3</span>')
     return "".join(t)
 
@@ -120,7 +120,7 @@ home = f"""<section class="hero"><div class="wrap">
 <h2>Everything you need to know</h2>
 <div class="lcards">
 <a class="lcard" href="/format/">{photo_art("big-cedar")}<div class="body"><h3>The Format</h3><p>Two teams of 24, flights by handicap, a Friday team day with an evening par 3, and Saturday singles. 60 points, 30.5 wins it.</p><span class="go">See the weekend &rarr;</span></div></a>
-<a class="lcard" href="/destinations/">{photo_art("scottsdale")}<div class="body"><h3>Destinations</h3><p>Ten places that fit the weekend: five for early May and five for early June, with courses, lodging and costs for each.</p><span class="go">Explore destinations &rarr;</span></div></a>
+<a class="lcard" href="/destinations/">{photo_art("scottsdale")}<div class="body"><h3>Destinations</h3><p>Ten places that fit the weekend: five for mid-May and five for early June, with courses, lodging and costs for each.</p><span class="go">Explore destinations &rarr;</span></div></a>
 <a class="lcard" href="/join/">{photo_art("bend")}<div class="body"><h3>Join</h3><p>How the invites work, what you'll need before the trip, and the dates we're looking at.</p><span class="go">How to join &rarr;</span></div></a>
 </div>
 </div></section>
@@ -205,13 +205,13 @@ join = f"""<section class="phead"><div class="wrap">
 <div class="need">
 <div><h3>A handicap</h3><p>Everyone plays off an official index (GHIN in the US, Golf Canada up north). No index yet? Sign up this winter and post a few rounds before the trip.</p></div>
 <div><h3>A deposit</h3><p>About $250 to hold your spot, collected in early spring. The final amount and dates depend on the lodging and course terms we land.</p></div>
-<div><h3>A few days</h3><p>Thursday to Sunday in early May or early June 2027, depending on where we go. Total cost runs about {money(LO_ALL)} to {money(HI_ALL)} before airfare.</p></div>
+<div><h3>A few days</h3><p>Thursday to Sunday in mid-May or early June 2027, depending on where we go. Total cost runs about {money(LO_ALL)} to {money(HI_ALL)} before airfare.</p></div>
 </div>
 </div></section>
 <section class="band dark sec"><div class="wrap">
 <h2>The dates we're looking at</h2>
 <div class="dates">
-<div><span class="kicker">Early May</span><b>{DATES['may']}</b><span class="small">May 6 to 9 runs into Mother's Day</span></div>
+<div><span class="kicker">Mid-May</span><b>{DATES['may']}</b><span class="small">The weekend after Mother's Day</span></div>
 <div><span class="kicker">Early June</span><b>{DATES['june']}</b><span class="small">Longer evenings for the par 3</span></div>
 </div>
 <p style="margin-top:22px"><a class="btn" href="/vote/">Vote and tell us which dates work</a></p>
@@ -229,13 +229,13 @@ new ResizeObserver(draw).observe(fig);}}
 page("/join/", "Join", "How invites work for the Common Thread Cup, what you'll need, and the dates.", join, "/join/")
 
 # ---------------- Destinations ----------------
-pct = lambda v: (v - 800) / (2500 - 800) * 100
+pct = lambda v: (v - 800) / (2250 - 800) * 100
 def bars(lst):
     rows = "".join(
         f'<div class="row"><a href="/destinations/{d["slug"]}/">{e(d["n"])}{" *" if d["lit2"] else ""}</a>'
         f'<div class="track"><i class="{"rec" if d["rec"] else ""}" style="left:{pct(d["lo"]):.1f}%;width:{pct(d["hi"])-pct(d["lo"]):.1f}%"></i></div>'
         f'<div class="v">{rng(d)}</div></div>' for d in sorted(lst, key=lambda d: d["lo"] + d["hi"]))
-    ticks = "".join(f'<span style="left:{pct(t):.1f}%">{money(t)}</span>' for t in (800, 1200, 1600, 2000, 2400))
+    ticks = "".join(f'<span style="left:{pct(t):.1f}%">{money(t)}</span>' for t in (800, 1200, 1600, 2000, 2250))
     return rows + f'<div class="axis"><div></div><div>{ticks}</div><div></div></div>'
 
 def dcard(d):
@@ -250,25 +250,24 @@ def mblock(key, title, intro, lst):
             f'<div class="dgrid">{"".join(dcard(d) for d in lst)}</div></div>')
 
 dest = f"""<section class="phead"><div class="wrap">
-<p class="kicker">Destinations</p>
-<h1>Ten places that fit the weekend</h1>
-<p>Every option has an optional Thursday round, a Friday team round with an evening par 3, and a Saturday singles finale. The desert works in early May and is too hot by June. The mountains and the north are at their best in June.</p>
-<div class="filters" role="group" aria-label="Filter by month"><button aria-pressed="true" data-f="all">All 10</button><button aria-pressed="false" data-f="may">Early May (5)</button><button aria-pressed="false" data-f="june">Early June (5)</button></div>
+<h1>Potential Destinations</h1>
+<p>Every option has an optional Thursday round, a Friday team round with an evening par 3, and a Saturday singles finale. The desert works in mid-May and is too hot by June. The mountains and the north are at their best in June.</p>
+<div class="filters" role="group" aria-label="Filter by month"><button aria-pressed="true" data-f="all">All 10</button><button aria-pressed="false" data-f="may">Mid-May (5)</button><button aria-pressed="false" data-f="june">Early June (5)</button></div>
 </div></section>
 <section class="band sec"><div class="wrap">
-{mblock("may", "Early May: the desert and the South", "Sunset is between about 7:15 and 8:15 PM, so the par 3 matters more in May. Scottsdale and Palm Springs have lit par 3 courses and can play after dark; the rest need a shotgun around 5 PM.", MAY)}
+{mblock("may", "Mid-May: the desert and the South", "Sunset is between about 7:30 and 8:30 PM, so the par 3 matters more in May. Scottsdale and Palm Springs have lit par 3 courses and can play after dark; the rest need a shotgun around 5 PM.", MAY)}
 {mblock("june", "Early June: the mountains, the coast and the north", "Sunset is between about 8:25 and 9:20 PM, so a 6 PM shotgun on 9 holes finishes in daylight. San Diego's Mission Bay is the only lit option in this group, and its lights run seasonally.", JUNE)}
 </div></section>
 <section class="band tint sec"><div class="wrap">
 <h2 style="margin-bottom:18px">Compare costs</h2>
-<div class="mchart"><h3>Estimated cost per person, excluding airfare</h3><p>Golf, lodging, ground transport and a shared food and drink fund for 3 nights. Bar = low to high estimate. Copper = recommended. * = lit par 3.</p>
-<h4>Early May</h4>{bars(MAY)}<h4>Early June</h4>{bars(JUNE)}</div>
+<div class="mchart"><h3>Estimated cost per person, excluding airfare</h3><p>Golf, lodging, ground transport and a shared food and drink fund for 3 nights. Bar = low to high estimate. Copper = Tim&rsquo;s Picks. * = lit par 3.</p>
+<h4>Mid-May</h4>{bars(MAY)}<h4>Early June</h4>{bars(JUNE)}</div>
 </div></section>
 <section class="band notes sec"><div class="wrap">
 <h2 style="margin-bottom:10px">Good to know</h2>
 <ul>
 <li>Costs are estimates from published and operator-quoted green fees and typical rental rates for each month. Torrey Pines, Black Desert and RTJ Golf Trail group prices are estimates; group quotes come next.</li>
-<li>48 players is 12 foursomes. Each Friday and Saturday course needs a block of back-to-back tee times or a shotgun. For early May, tee times and lodging get locked by January 2027; for June, by February.</li>
+<li>48 players is 12 foursomes. Each Friday and Saturday course needs a block of back-to-back tee times or a shotgun. For mid-May, tee times and lodging get locked by January 2027; for June, by February.</li>
 <li>Lodging assumes shared rental homes or condos at about 2 guys per bedroom. Private rooms for everyone would add roughly $150 to $400 per person.</li>
 </ul>
 <p style="margin-top:22px"><a class="btn" href="/vote/">Vote for your top three</a></p>
@@ -342,14 +341,14 @@ vote = f"""<section class="phead"><div class="wrap">
 <p>Tap up to three destinations in the order you like them, add your name and any dates that don't work, and submit your vote. * = lit par 3.</p>
 </div></section>
 <section class="band sec"><div class="wrap">
-<div class="picks" id="picks">{plist("Early May", MAY)}{plist("Early June", JUNE)}</div>
+<div class="picks" id="picks">{plist("Mid-May", MAY)}{plist("Early June", JUNE)}</div>
 <form class="vote" name="vote" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="vote">
 <input type="hidden" name="form-name" value="vote">
 <p hidden><label>Leave this empty <input name="bot-field"></label></p>
 <input type="hidden" name="pick1" id="pick1"><input type="hidden" name="pick2" id="pick2"><input type="hidden" name="pick3" id="pick3">
 <div class="fields">
 <label for="vname">Your name<input id="vname" name="name" required autocomplete="name"></label>
-<label for="vdates">Dates that don't work for you (optional)<input id="vdates" name="dates" placeholder="e.g. Apr 29 to May 2"></label>
+<label for="vdates">Dates that don't work for you (optional)<input id="vdates" name="dates" placeholder="e.g. May 13 to 16"></label>
 </div>
 <div class="out"><p id="msg">Pick up to three destinations above.</p><div class="btns"><button class="btn" type="submit" id="send">Submit my vote</button><button type="button" class="btn ghost" id="reset">Clear</button></div></div>
 <p class="small" id="copied" aria-live="polite"></p>

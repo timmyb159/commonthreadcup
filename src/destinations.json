@@ -2,7 +2,7 @@
  {
   "n": "Scottsdale, AZ",
   "s": "Desert golf capital, after the winter high season",
-  "rec": true,
+  "rec": false,
   "lit2": true,
   "lo": 1020,
   "hi": 1500,
@@ -18,7 +18,7 @@
   "fly": "Phoenix (PHX), 20-30 min, a major hub",
   "wx": "About 92F, dry",
   "extra": "Old Town Scottsdale bars, pool days, a Diamondbacks game",
-  "watch": "A big hub airport, Tour golf, a lit par 3 and off-season prices. Later in May turns properly hot, so keep it to the first week.",
+  "watch": "A big hub airport, Tour golf, a lit par 3 and off-season prices. Mid-May highs run in the mid 90s, so morning tee times help.",
   "month": "may",
   "slug": "scottsdale",
   "terrain": "desert"
@@ -41,7 +41,7 @@
   "fly": "Palm Springs (PSP), 15-30 min, fewer flights after April; Ontario (ONT), 1.5 hr",
   "wx": "About 93F, dry",
   "extra": "Pool days at the rental houses, Palm Springs bars, aerial tramway",
-  "watch": "Off-season discounts and a lit par 3, but early May is warm, and Coachella and Stagecoach fill the valley in late April.",
+  "watch": "Off-season discounts and a lit par 3, but mid-May is hot, with highs in the upper 90s, so plan on early tee times.",
   "month": "may",
   "slug": "palm-springs",
   "terrain": "desert",
@@ -68,7 +68,7 @@
   "month": "may",
   "slug": "st-george",
   "terrain": "canyon",
-  "rec": false,
+  "rec": true,
   "lit2": false
  },
  {
@@ -92,7 +92,7 @@
   "month": "may",
   "slug": "big-cedar",
   "terrain": "hills",
-  "rec": false,
+  "rec": true,
   "lit2": false
  },
  {
@@ -189,7 +189,7 @@
   "month": "june",
   "slug": "san-diego",
   "terrain": "coast",
-  "rec": false
+  "rec": true
  },
  {
   "n": "Coeur d'Alene, ID",
