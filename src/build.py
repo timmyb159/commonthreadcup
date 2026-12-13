@@ -114,7 +114,7 @@ home = f"""<section class="hero"><div class="wrap">
 <h2>Everything you need to know</h2>
 <div class="lcards">
 <a class="lcard" href="/format/">{art("mountain").replace('t-mountain','t-format')}<div class="body"><h3>The Format</h3><p>Two teams of 24, flights by handicap, a Friday team day with an evening par 3, and Saturday singles. 60 points, 30.5 wins it.</p><span class="go">See the weekend &rarr;</span></div></a>
-<a class="lcard" href="/destinations/">{art("desert")}<div class="body"><h3>Destinations</h3><p>Twelve places that fit the weekend: six for early May and six for early June, with courses, lodging and costs for each.</p><span class="go">Explore destinations &rarr;</span></div></a>
+<a class="lcard" href="/destinations/">{art("desert")}<div class="body"><h3>Destinations</h3><p>Ten places that fit the weekend: five for early May and five for early June, with courses, lodging and costs for each.</p><span class="go">Explore destinations &rarr;</span></div></a>
 <a class="lcard" href="/join/">{art("hills").replace('t-hills','t-join')}<div class="body"><h3>Join</h3><p>How the invites work, what you'll need before the trip, and the dates we're looking at.</p><span class="go">How to join &rarr;</span></div></a>
 </div>
 </div></section>
@@ -246,12 +246,12 @@ def mblock(key, title, intro, lst):
 
 dest = f"""<section class="phead"><div class="wrap">
 <p class="kicker">Destinations</p>
-<h1>Twelve places that fit the weekend</h1>
+<h1>Ten places that fit the weekend</h1>
 <p>Every option has an optional Thursday round, a Friday team round with an evening par 3, and a Saturday singles finale. The desert works in early May and is too hot by June. The mountains and the north are at their best in June.</p>
-<div class="filters" role="group" aria-label="Filter by month"><button aria-pressed="true" data-f="all">All 12</button><button aria-pressed="false" data-f="may">Early May (6)</button><button aria-pressed="false" data-f="june">Early June (6)</button></div>
+<div class="filters" role="group" aria-label="Filter by month"><button aria-pressed="true" data-f="all">All 10</button><button aria-pressed="false" data-f="may">Early May (5)</button><button aria-pressed="false" data-f="june">Early June (5)</button></div>
 </div></section>
 <section class="band sec"><div class="wrap">
-{mblock("may", "Early May: the desert and the South", "Sunset is between about 7:15 and 8:15 PM, so the par 3 matters more in May. Scottsdale, Las Vegas and Palm Springs have lit par 3 courses and can play after dark; the rest need a shotgun around 5 PM.", MAY)}
+{mblock("may", "Early May: the desert and the South", "Sunset is between about 7:15 and 8:15 PM, so the par 3 matters more in May. Scottsdale and Palm Springs have lit par 3 courses and can play after dark; the rest need a shotgun around 5 PM.", MAY)}
 {mblock("june", "Early June: the mountains, the coast and the north", "Sunset is between about 8:25 and 9:20 PM, so a 6 PM shotgun on 9 holes finishes in daylight. San Diego's Mission Bay is the only lit option in this group, and its lights run seasonally.", JUNE)}
 </div></section>
 <section class="band tint sec"><div class="wrap">
@@ -262,7 +262,7 @@ dest = f"""<section class="phead"><div class="wrap">
 <section class="band notes sec"><div class="wrap">
 <h2 style="margin-bottom:10px">Good to know</h2>
 <ul>
-<li>Costs are estimates from published and operator-quoted green fees and typical rental rates for each month. Torrey Pines, Black Desert and Pinehurst package prices are estimates; group quotes come next.</li>
+<li>Costs are estimates from published and operator-quoted green fees and typical rental rates for each month. Torrey Pines, Black Desert and RTJ Golf Trail group prices are estimates; group quotes come next.</li>
 <li>48 players is 12 foursomes. Each Friday and Saturday course needs a block of back-to-back tee times or a shotgun. For early May, tee times and lodging get locked by January 2027; for June, by February.</li>
 <li>Lodging assumes shared rental homes or condos at about 2 guys per bedroom. Private rooms for everyone would add roughly $150 to $400 per person.</li>
 </ul>
@@ -273,7 +273,7 @@ dest = f"""<section class="phead"><div class="wrap">
 bs.forEach(b=>b.addEventListener('click',()=>{{set(b.dataset.f);history.replaceState(null,'',b.dataset.f==='all'?location.pathname:'#'+b.dataset.f);}}));
 const h=location.hash.slice(1);if(h==='may'||h==='june')set(h);}}
 </script>"""
-page("/destinations/", "Destinations", "Twelve destination options for the Common Thread Cup, with courses, lodging and costs.", dest, "/destinations/")
+page("/destinations/", "Destinations", "Ten destination options for the Common Thread Cup, with courses, lodging and costs.", dest, "/destinations/")
 
 for lst in (MAY, JUNE):
     for i, d in enumerate(lst):
@@ -342,7 +342,7 @@ vote = f"""<section class="phead"><div class="wrap">
 <div class="out"><p id="msg">Pick up to three destinations above.</p><div class="btns"><button class="btn" type="submit" id="send">Submit my vote</button><button type="button" class="btn ghost" id="reset">Clear</button></div></div>
 <p class="small" id="copied" aria-live="polite"></p>
 </form>
-<p class="small" style="margin-top:18px">Not sure yet? <a href="/destinations/">Compare all twelve destinations</a>.</p>
+<p class="small" style="margin-top:18px">Not sure yet? <a href="/destinations/">Compare all ten destinations</a>.</p>
 </div></section>
 <script>
 {{const pk=document.getElementById('picks'),msg=document.getElementById('msg');

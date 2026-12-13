@@ -6,3 +6,18 @@
   from = "/logo.jpg"
   to = "/assets/logo.jpg"
   status = 301
+
+[[redirects]]
+  from = "/destinations/pinehurst/*"
+  to = "/destinations/"
+  status = 301
+
+[[redirects]]
+  from = "/destinations/las-vegas/*"
+  to = "/destinations/"
+  status = 301
+
+[[redirects]]
+  from = "/destinations/forest-dunes/*"
+  to = "/destinations/"
+  status = 301
