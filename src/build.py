@@ -240,7 +240,7 @@ def bars(lst):
 
 def dcard(d):
     return (f'<a class="dcard" href="/destinations/{d["slug"]}/" data-month="{d["month"]}">'
-            + (f'<div class="art photo" style="background-image:url(/assets/photos/{PH[d["slug"]][0]["small"]})"><div class="tags">{tags(d)}</div></div>' if PH.get(d["slug"]) else art(d["terrain"], extra=f'<div class="tags">{tags(d)}</div>'))
+            + (f'<div class="art photo" style="background-image:url(/assets/photos/{PH[d["slug"]][0]["small"]})"><div class="tags">{tags(d, month=False)}</div></div>' if PH.get(d["slug"]) else art(d["terrain"], extra=f'<div class="tags">{tags(d, month=False)}</div>'))
             + f'<div class="body"><h3>{e(d["n"])}</h3><div class="sub">{e(d["s"])}</div>'
             f'<div class="row2"><span class="big">{rng(d)}</span><span class="go">Details &rarr;</span></div></div></a>')
 
