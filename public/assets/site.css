@@ -180,7 +180,7 @@ a{color:var(--cu2)}
 .axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em;gap:12px;color:#c9d1de}
 .axis div{position:relative;height:18px}
 .axis span{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:13px}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "t t";gap:2px 8px;padding:8px 0}.row a{grid-area:n;font-size:14px}.row .v{grid-area:v}.row .track{grid-area:t}.axis{grid-template-columns:minmax(0,1fr)}.axis>div:first-child,.axis>div:last-child{display:none}.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "t t";gap:2px 8px;padding:8px 0}.row a{grid-area:n;font-size:14px}.row .v{grid-area:v}.row .track{grid-area:t}.axis{grid-template-columns:minmax(0,1fr)}.axis>div:first-child,.axis>div:last-child{display:none}.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}.axis span:nth-child(2),.axis span:nth-child(4){display:none}}
 .notes ul{margin:0;padding-left:18px;max-width:90ch;color:var(--soft);font-size:15px}
 .notes li{margin:6px 0}
 
