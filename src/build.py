@@ -7,6 +7,10 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parent
 OUT = SRC.parent / "public"
 D = json.load(open(SRC / "destinations.json"))
+PH = json.load(open(SRC / "photos.json")) if (SRC / "photos.json").exists() else {}
+def credit(c, link=True):
+    lic = e(c["license"])
+    return f'Photo: {e(c["artist"])}, <a href="{e(c["source"])}" rel="noopener">{lic}</a>' if link else f'Photo: {e(c["artist"])}, {lic}'
 MAY = [d for d in D if d["month"] == "may"]
 JUNE = [d for d in D if d["month"] == "june"]
 LO_ALL = min(d["lo"] for d in D)
@@ -78,7 +82,7 @@ def page(path, title, desc, body, active):
 </main>
 <footer class="site-foot"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/emblem-light.png" alt="" width="60" height="40"><span>The Common Thread Cup</span></a>
-<div>{"".join(f'<a href="{h}">{n}</a>' for h, n in NAV)}<a href="/vote/">Vote</a></div>
+<div>{"".join(f'<a href="{h}">{n}</a>' for h, n in NAV)}<a href="/vote/">Vote</a><a href="/credits/">Photo credits</a></div>
 <div>48 guys. Two teams. Spring 2027.</div>
 </div></footer>
 <script>
@@ -113,8 +117,8 @@ home = f"""<section class="hero"><div class="wrap">
 <p class="kicker">The Cup</p>
 <h2>Everything you need to know</h2>
 <div class="lcards">
-<a class="lcard" href="/format/">{art("mountain").replace('t-mountain','t-format')}<div class="body"><h3>The Format</h3><p>Two teams of 24, flights by handicap, a Friday team day with an evening par 3, and Saturday singles. 60 points, 30.5 wins it.</p><span class="go">See the weekend &rarr;</span></div></a>
-<a class="lcard" href="/destinations/">{art("desert")}<div class="body"><h3>Destinations</h3><p>Ten places that fit the weekend: five for early May and five for early June, with courses, lodging and costs for each.</p><span class="go">Explore destinations &rarr;</span></div></a>
+<a class="lcard" href="/format/">{(f'<div class="art photo" style="background-image:url(/assets/photos/{PH["rtj-golf-trail"][1]["small"]})"></div>' if len(PH.get("rtj-golf-trail",[]))>1 else art("mountain").replace('t-mountain','t-format'))}<div class="body"><h3>The Format</h3><p>Two teams of 24, flights by handicap, a Friday team day with an evening par 3, and Saturday singles. 60 points, 30.5 wins it.</p><span class="go">See the weekend &rarr;</span></div></a>
+<a class="lcard" href="/destinations/">{(f'<div class="art photo" style="background-image:url(/assets/photos/{PH["scottsdale"][0]["small"]})"></div>' if PH.get("scottsdale") else art("desert"))}<div class="body"><h3>Destinations</h3><p>Ten places that fit the weekend: five for early May and five for early June, with courses, lodging and costs for each.</p><span class="go">Explore destinations &rarr;</span></div></a>
 <a class="lcard" href="/join/">{art("hills").replace('t-hills','t-join')}<div class="body"><h3>Join</h3><p>How the invites work, what you'll need before the trip, and the dates we're looking at.</p><span class="go">How to join &rarr;</span></div></a>
 </div>
 </div></section>
@@ -235,7 +239,7 @@ def bars(lst):
 
 def dcard(d):
     return (f'<a class="dcard" href="/destinations/{d["slug"]}/" data-month="{d["month"]}">'
-            + art(d["terrain"], extra=f'<div class="tags">{tags(d)}</div>')
+            + (f'<div class="art photo" style="background-image:url(/assets/photos/{PH[d["slug"]][0]["small"]})"><div class="tags">{tags(d)}</div></div>' if PH.get(d["slug"]) else art(d["terrain"], extra=f'<div class="tags">{tags(d)}</div>'))
             + f'<div class="body"><h3>{e(d["n"])}</h3><div class="sub">{e(d["s"])}</div>'
             f'<div class="row2"><span class="big">{rng(d)}</span><span class="go">Details &rarr;</span></div></div></a>')
 
@@ -279,7 +283,14 @@ for lst in (MAY, JUNE):
     for i, d in enumerate(lst):
         prev, nxt = lst[i - 1], lst[(i + 1) % len(lst)]
         gal = "".join(f'<div class="t-{d["terrain"]}" style="background:var(--g)">{lbl}</div>' for lbl in ("Photos coming soon", "", ""))
-        body = f"""<section class="dhero">{art(d["terrain"])}<div class="inner"><div class="wrap">
+        ph = PH.get(d["slug"], [])
+        hero_art = (f'<div class="art photo" style="background-image:url(/assets/photos/{ph[0]["file"]})"></div>{"" if ph[0].get("own") else f'<div class="hcredit">{credit(ph[0])}</div>'}' if ph else art(d["terrain"]))
+        if ph[1:]:
+            gal = "".join(f'<figure><img src="/assets/photos/{c["small"]}" alt="{e(d["n"])}" loading="lazy"><figcaption>{credit(c)}</figcaption></figure>' for c in ph[1:4])
+            gal_html = f'<div class="gal real">{gal}</div>'
+        else:
+            gal_html = f'<div class="gal">{gal}</div>'
+        body = f"""<section class="dhero{' has-photo' if ph else ''}">{hero_art}<div class="inner"><div class="wrap">
 <div class="crumb"><a href="/destinations/">Destinations</a> / {MONTH[d["month"]]}</div>
 <h1>{e(d["n"])}</h1><p>{e(d["s"])}</p><div class="tags">{tags(d)}</div>
 </div></div></section>
@@ -299,7 +310,7 @@ for lst in (MAY, JUNE):
 <li><div class="when">Saturday, singles</div><b>{e(d["sat"])}</b><p>24 singles matches. 24 points.</p></li>
 </ol>
 <h2 style="margin-top:20px">Photos</h2>
-<div class="gal">{gal}</div>
+{gal_html}
 </div>
 <aside class="side">
 <div class="box"><h3>Cost per person</h3><p class="small">3 nights, excluding airfare</p><div class="costs"><div><b>{e(d["golf"])}</b><span>golf</span></div><div><b>{e(d["lodge"])}</b><span>lodging</span></div><div><b>{e(d["fun"])}</b><span>food, drink, rides</span></div></div></div>
@@ -362,6 +373,10 @@ catch(err){{c.textContent='That did not go through. Check your connection and tr
 sync();}}
 </script>"""
 page("/vote/", "Vote", "Vote for your top three Common Thread Cup destinations.", vote, "/vote/")
+
+# Photo credits
+rows = "".join(f'<li><a href="/destinations/{d["slug"]}/">{e(d["n"])}</a><ul>' + "".join(f'<li>{e(c["title"])}. {credit(c)}</li>' for c in PH.get(d["slug"], []) if not c.get("own")) + '</ul></li>' for d in D if PH.get(d["slug"]))
+page("/credits/", "Photo credits", "Photo credits for the Common Thread Cup site.", f'<section class="phead"><div class="wrap"><h1>Photo credits</h1><p>Photos come from Wikimedia Commons under the licenses listed. Thanks to the photographers.</p></div></section><section class="band notes sec"><div class="wrap"><ul class="credits">{rows}</ul></div></section>', "")
 
 # 404
 page("/404/", "Page not found", "Page not found", '<section class="phead"><div class="wrap"><h1>That page is out of bounds</h1><p><a style="color:#fff" href="/">Back to the clubhouse</a></p></div></section>', "")

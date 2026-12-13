@@ -1,0 +1,424 @@
+{
+ "rtj-golf-trail": [
+  {
+   "file": "rtj-golf-trail-main.jpg",
+   "small": "rtj-golf-trail-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
+   "file": "rtj-golf-trail-2.jpg",
+   "small": "rtj-golf-trail-2-sm.jpg",
+   "artist": "Carol M. Highsmith",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Alabama_welcomes_the_newest_addition_to_the_Robert_Trent_Jones_Golf_Trail,_Ross_Bridge,_located_in_Hoover_near_Birmingham,_Alabama_LCCN2010639382.tif",
+   "title": "Alabama welcomes the newest addition to the Robert Trent Jones Golf Trail, Ross Bridge, located in Hoover near Birmingham, Alabama LCCN2010639382.tif"
+  },
+  {
+   "file": "rtj-golf-trail-1.jpg",
+   "small": "rtj-golf-trail-1-sm.jpg",
+   "artist": "Carol M. Highsmith",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Alabama_welcomes_the_newest_addition_to_the_Robert_Trent_Jones_Golf_Trail,_Ross_Bridge,_located_in_Hoover_near_Birmingham,_Alabama_LCCN2010639383.tif",
+   "title": "Alabama welcomes the newest addition to the Robert Trent Jones Golf Trail, Ross Bridge, located in Hoover near Birmingham, Alabama LCCN2010639383.tif"
+  },
+  {
+   "file": "rtj-golf-trail-3.jpg",
+   "small": "rtj-golf-trail-3-sm.jpg",
+   "artist": "Carol M. Highsmith",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Alabama_welcomes_the_newest_addition_to_the_Robert_Trent_Jones_Golf_Trail,_Ross_Bridge,_located_in_Hoover_near_Birmingham,_Alabama_LCCN2010639384.tif",
+   "title": "Alabama welcomes the newest addition to the Robert Trent Jones Golf Trail, Ross Bridge, located in Hoover near Birmingham, Alabama LCCN2010639384.tif"
+  },
+  {
+   "file": "rtj-golf-trail-4.jpg",
+   "small": "rtj-golf-trail-4-sm.jpg",
+   "artist": "Carol M. Highsmith",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Alabama_welcomes_the_newest_addition_to_the_Robert_Trent_Jones_Golf_Trail,_Ross_Bridge,_located_in_Hoover_near_Birmingham,_Alabama_LCCN2010639387.tif",
+   "title": "Alabama welcomes the newest addition to the Robert Trent Jones Golf Trail, Ross Bridge, located in Hoover near Birmingham, Alabama LCCN2010639387.tif"
+  }
+ ],
+ "scottsdale": [
+  {
+   "file": "scottsdale-main.jpg",
+   "small": "scottsdale-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
+   "file": "scottsdale-1.jpg",
+   "small": "scottsdale-1-sm.jpg",
+   "artist": "Gage Skidmore from Surprise, AZ, United States of America",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Waste_Management_Phoenix_Open_(51876358748).jpg",
+   "title": "Waste Management Phoenix Open (51876358748).jpg"
+  },
+  {
+   "file": "scottsdale-2.jpg",
+   "small": "scottsdale-2-sm.jpg",
+   "artist": "Bernard Gagnon",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Phoenician-Canyon.jpg",
+   "title": "The Phoenician-Canyon.jpg"
+  },
+  {
+   "file": "scottsdale-3.jpg",
+   "small": "scottsdale-3-sm.jpg",
+   "artist": "Hunter Trick (TrickHunter)",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:231203-5_McCormick_Ranch_Golf_Club_course_and_lake.jpg",
+   "title": "231203-5 McCormick Ranch Golf Club course and lake.jpg"
+  },
+  {
+   "file": "scottsdale-4.jpg",
+   "small": "scottsdale-4-sm.jpg",
+   "artist": "Dan Perry from Atlanta, USA",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:TPC_Scottsdale,_Scottsdale,_Arizona_(2575985748).jpg",
+   "title": "TPC Scottsdale, Scottsdale, Arizona (2575985748).jpg"
+  }
+ ],
+ "san-diego": [
+  {
+   "file": "san-diego-main.jpg",
+   "small": "san-diego-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
+   "file": "san-diego-1.jpg",
+   "small": "san-diego-1-sm.jpg",
+   "artist": "Malarkey83",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Torrey_Pines_Golf_Course_-_La_Jolla,_CA_-_panoramio_(4).jpg",
+   "title": "Torrey Pines Golf Course - La Jolla, CA - panoramio (4).jpg"
+  },
+  {
+   "file": "san-diego-2.jpg",
+   "small": "san-diego-2-sm.jpg",
+   "artist": "Bernard Gagnon",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Torrey_Pines_North_Course_First_hole.jpg",
+   "title": "Torrey Pines North Course First hole.jpg"
+  },
+  {
+   "file": "san-diego-3.jpg",
+   "small": "san-diego-3-sm.jpg",
+   "artist": "Malarkey83",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Torrey_Pines_Golf_Course_-_La_Jolla,_CA_-_panoramio_(2).jpg",
+   "title": "Torrey Pines Golf Course - La Jolla, CA - panoramio (2).jpg"
+  },
+  {
+   "file": "san-diego-4.jpg",
+   "small": "san-diego-4-sm.jpg",
+   "artist": "Bernard Gagnon",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Torrey_Pines_Golf_Course_plaque.jpg",
+   "title": "Torrey Pines Golf Course plaque.jpg"
+  }
+ ],
+ "palm-springs": [
+  {
+   "file": "palm-springs-main.jpg",
+   "small": "palm-springs-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
+   "file": "palm-springs-1.jpg",
+   "small": "palm-springs-1-sm.jpg",
+   "artist": "Supermac1961",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Quinta_Country_Club.jpg",
+   "title": "La Quinta Country Club.jpg"
+  },
+  {
+   "file": "palm-springs-2.jpg",
+   "small": "palm-springs-2-sm.jpg",
+   "artist": "Digimint",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Quinta_Resort_Early_Morning.JPG",
+   "title": "La Quinta Resort Early Morning.JPG"
+  },
+  {
+   "file": "palm-springs-3.jpg",
+   "small": "palm-springs-3-sm.jpg",
+   "artist": "Ken Lund from Reno, Nevada, USA",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Quinta,_California_(15656391455).jpg",
+   "title": "La Quinta, California (15656391455).jpg"
+  },
+  {
+   "file": "palm-springs-4.jpg",
+   "small": "palm-springs-4-sm.jpg",
+   "artist": "Unknown author",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:President_Gerald_R._Ford_and_Bob_Hope_Playing_Golf_at_Eldorado_Country_Club_in_Indian_Wells,_California_-_NARA_-_45644159.jpg",
+   "title": "President Gerald R. Ford and Bob Hope Playing Golf at Eldorado Country Club in Indian Wells, California - NARA - 45644159.jpg"
+  }
+ ],
+ "st-george": [
+  {
+   "file": "st-george-main.jpg",
+   "small": "st-george-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
+   "file": "st-george-1.jpg",
+   "small": "st-george-1-sm.jpg",
+   "artist": "Wilson44691",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Snow_Canyon_Utah_March_2019.jpg",
+   "title": "Snow Canyon Utah March 2019.jpg"
+  },
+  {
+   "file": "st-george-2.jpg",
+   "small": "st-george-2-sm.jpg",
+   "artist": "photophat",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Snow_Canyon_-_panoramio_(3).jpg",
+   "title": "Snow Canyon - panoramio (3).jpg"
+  },
+  {
+   "file": "st-george-3.jpg",
+   "small": "st-george-3-sm.jpg",
+   "artist": "joannapoe",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Snow_Canyon_State_Park_-_29744967592.jpg",
+   "title": "Snow Canyon State Park - 29744967592.jpg"
+  },
+  {
+   "file": "st-george-4.jpg",
+   "small": "st-george-4-sm.jpg",
+   "artist": "joannapoe",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Snow_Canyon_State_Park_-_29231409674.jpg",
+   "title": "Snow Canyon State Park - 29231409674.jpg"
+  }
+ ],
+ "big-cedar": [
+  {
+   "file": "big-cedar-main.jpg",
+   "small": "big-cedar-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
+   "file": "big-cedar-1.jpg",
+   "small": "big-cedar-1-sm.jpg",
+   "artist": "KTrimble",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Aerial_photo_of_Table_Rock_Dam,_lake,_and_White_River,_October_2009.jpg",
+   "title": "Aerial photo of Table Rock Dam, lake, and White River, October 2009.jpg"
+  },
+  {
+   "file": "big-cedar-2.jpg",
+   "small": "big-cedar-2-sm.jpg",
+   "artist": "Drew de F Fawkes from Guildford, United Kingdom",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Storm_Over_Table_Rock_Lake_-_Flickr_-_Drew_de_F_Fawkes.jpg",
+   "title": "Storm Over Table Rock Lake - Flickr - Drew de F Fawkes.jpg"
+  },
+  {
+   "file": "big-cedar-3.jpg",
+   "small": "big-cedar-3-sm.jpg",
+   "artist": "Vawgahan",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Table_Rock_Dam,_2022.jpg",
+   "title": "Table Rock Dam, 2022.jpg"
+  }
+ ],
+ "bend": [
+  {
+   "file": "bend-main.jpg",
+   "small": "bend-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
+   "file": "bend-1.jpg",
+   "small": "bend-1-sm.jpg",
+   "artist": "Kirt Edblom from Corvallis, Oregon, United States",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sunriver_Meadows_Golf_Course.jpg",
+   "title": "Sunriver Meadows Golf Course.jpg"
+  },
+  {
+   "file": "bend-2.jpg",
+   "small": "bend-2-sm.jpg",
+   "artist": "Kirt Edblom from Corvallis, Oregon, United States",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pond_at_Sunriver_Meadows_course.jpg",
+   "title": "Pond at Sunriver Meadows course.jpg"
+  },
+  {
+   "file": "bend-3.jpg",
+   "small": "bend-3-sm.jpg",
+   "artist": "Kirt Edblom from Corvallis, Oregon, United States",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Trees_and_golf_course_at_Sunriver.jpg",
+   "title": "Trees and golf course at Sunriver.jpg"
+  },
+  {
+   "file": "bend-4.jpg",
+   "small": "bend-4-sm.jpg",
+   "artist": "Joe Goldberg from Seattle, WA, USA",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hole_6_(38793116).jpg",
+   "title": "Hole 6 (38793116).jpg"
+  }
+ ],
+ "lake-tahoe": [
+  {
+   "file": "lake-tahoe-main.jpg",
+   "small": "lake-tahoe-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
+   "file": "lake-tahoe-1.jpg",
+   "small": "lake-tahoe-1-sm.jpg",
+   "artist": "hpt-photo",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Edgewood_Resort.jpg",
+   "title": "Edgewood Resort.jpg"
+  },
+  {
+   "file": "lake-tahoe-2.jpg",
+   "small": "lake-tahoe-2-sm.jpg",
+   "artist": "G. Lamar",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lake_Tahoe_at_Sunset_(50343896816).jpg",
+   "title": "Lake Tahoe at Sunset (50343896816).jpg"
+  },
+  {
+   "file": "lake-tahoe-3.jpg",
+   "small": "lake-tahoe-3-sm.jpg",
+   "artist": "Ycluff80",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tahoe_Edgewood_Panorama.jpeg",
+   "title": "Tahoe Edgewood Panorama.jpeg"
+  },
+  {
+   "file": "lake-tahoe-4.jpg",
+   "small": "lake-tahoe-4-sm.jpg",
+   "artist": "Missvain",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hyatt_Regency_Lake_Tahoe_Resort,_Spa_and_Casino_-_2021-10-17_-_Sarah_Stierch_04.jpg",
+   "title": "Hyatt Regency Lake Tahoe Resort, Spa and Casino - 2021-10-17 - Sarah Stierch 04.jpg"
+  }
+ ],
+ "coeur-d-alene": [
+  {
+   "file": "coeur-d-alene-main.jpg",
+   "small": "coeur-d-alene-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
+   "file": "coeur-d-alene-1.jpg",
+   "small": "coeur-d-alene-1-sm.jpg",
+   "artist": "Natecation",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lake_Coeur_d%27Alene_from_Tubbs_Hill_at_Sunset.jpg",
+   "title": "Lake Coeur d'Alene from Tubbs Hill at Sunset.jpg"
+  },
+  {
+   "file": "coeur-d-alene-2.jpg",
+   "small": "coeur-d-alene-2-sm.jpg",
+   "artist": "Ken Lund from Reno, Nevada, USA",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Floating_Boardwalk,_Lake_Coeur_d%27Alene,_Coeur_d%27Alene,_Idaho_(50082782688).jpg",
+   "title": "Floating Boardwalk, Lake Coeur d'Alene, Coeur d'Alene, Idaho (50082782688).jpg"
+  },
+  {
+   "file": "coeur-d-alene-3.jpg",
+   "small": "coeur-d-alene-3-sm.jpg",
+   "artist": "Ken Lund from Reno, Nevada, USA",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lake_Coeur_d%27Alene,_Coeur_d%27Alene,_Idaho_(50082779283).jpg",
+   "title": "Lake Coeur d'Alene, Coeur d'Alene, Idaho (50082779283).jpg"
+  },
+  {
+   "file": "coeur-d-alene-4.jpg",
+   "small": "coeur-d-alene-4-sm.jpg",
+   "artist": "Ken Lund from Reno, Nevada, USA",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lake_Coeur_d%27Alene,_Coeur_d%27Alene,_Idaho_(50083600097).jpg",
+   "title": "Lake Coeur d'Alene, Coeur d'Alene, Idaho (50083600097).jpg"
+  }
+ ],
+ "bandon": [
+  {
+   "file": "bandon-main.jpg",
+   "small": "bandon-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
+   "file": "bandon-1.jpg",
+   "small": "bandon-1-sm.jpg",
+   "artist": "Visitor7",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bandon_Dunes_Resort-7.jpg",
+   "title": "Bandon Dunes Resort-7.jpg"
+  },
+  {
+   "file": "bandon-2.jpg",
+   "small": "bandon-2-sm.jpg",
+   "artist": "Visitor7",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bandon_Dunes_Resort-6.jpg",
+   "title": "Bandon Dunes Resort-6.jpg"
+  },
+  {
+   "file": "bandon-3.jpg",
+   "small": "bandon-3-sm.jpg",
+   "artist": "Visitor7",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bandon_Dunes_Resort-4.jpg",
+   "title": "Bandon Dunes Resort-4.jpg"
+  },
+  {
+   "file": "bandon-4.jpg",
+   "small": "bandon-4-sm.jpg",
+   "artist": "Visitor7",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bandon_Dunes_Resort-1.jpg",
+   "title": "Bandon Dunes Resort-1.jpg"
+  }
+ ]
+}
