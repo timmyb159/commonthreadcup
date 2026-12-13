@@ -105,7 +105,7 @@ home = f"""<section class="hero"><div class="wrap">
 <p>The Common Thread Cup is a Ryder Cup style weekend where you'll know a few guys walking in and leave with a lot more.</p>
 <div class="btns"><a class="btn ghost" href="/format/">How it works</a><a class="btn" href="/vote/">Cast your vote</a></div>
 </div>
-<div class="logo"><img src="/assets/logo.jpg" alt="The Common Thread Cup logo: a copper ribbon looping around a flagstick and golf ball" width="900" height="600"></div>
+<div class="mark"><img src="/assets/mark-color.png" alt="The Common Thread Cup logo: a copper ribbon looping around a flagstick and golf ball" width="1090" height="720"></div>
 </div>
 <svg class="hills" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C80,10 160,26 240,18 C320,10 360,22 400,16 L400,40 L0,40Z" fill="#fff"/></svg>
 </section>
@@ -374,25 +374,6 @@ catch(err){{c.textContent='That did not go through. Check your connection and tr
 sync();}}
 </script>"""
 page("/vote/", "Vote", "Vote for your top three Common Thread Cup destinations.", vote, "/vote/")
-
-# Logo options (mockups)
-def hero_variant(label, desc, mark_html):
-    oid = label.split()[1].rstrip(":")
-    return f"""<div class="logoopt" data-o="{oid}"><div class="optlabel" id="o{oid}"><div class="wrap"><b>{label}</b> {desc}</div></div>
-<section class="hero"><div class="wrap">
-<div>
-<h1><span>48 Guys.</span><span>Two Teams.</span><span>One Great Weekend.</span></h1>
-<p>The Common Thread Cup is a Ryder Cup style weekend where you'll know a few guys walking in and leave with a lot more.</p>
-<div class="btns"><a class="btn ghost" href="/format/">How it works</a><a class="btn" href="/vote/">Cast your vote</a></div>
-</div>
-{mark_html}
-</div>
-<svg class="hills" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C80,10 160,26 240,18 C320,10 360,22 400,16 L400,40 L0,40Z" fill="#fff"/></svg>
-</section></div>"""
-opts = (hero_variant("Option 1:", "the mark in its original colors, no box or text, with a thin white outline so the navy parts show on the dark page.", '<div class="mark m1"><img src="/assets/mark-color.png" alt="Common Thread Cup mark"></div>')
-      + hero_variant("Option 2:", "an all-light version. The flagstick and green turn cream and the ribbon and flag stay copper, like a logo on a navy hat.", '<div class="mark m2"><img src="/assets/mark-light.png" alt="Common Thread Cup mark"></div>')
-      + hero_variant("Option 3:", "Option 2 with a soft copper glow behind it.", '<div class="mark m3"><img src="/assets/mark-light.png" alt="Common Thread Cup mark"></div>'))
-page("/logo-options/", "Logo options", "Logo mockups", opts + '<section class="band"><div class="wrap"><p class="small">Mockups for review. This page isn\'t linked from the site.</p></div></section><script>{const o=new URLSearchParams(location.search).get("only");if(o)document.querySelectorAll(".logoopt").forEach(x=>x.hidden=x.dataset.o!==o);}</script>', "")
 
 # Photo credits
 rows = "".join(f'<li><a href="/destinations/{d["slug"]}/">{e(d["n"])}</a><ul>' + "".join(f'<li>{e(c["title"])}. {credit(c)}</li>' for c in PH.get(d["slug"], []) if not c.get("own")) + '</ul></li>' for d in D if PH.get(d["slug"]))
