@@ -95,13 +95,16 @@ def page(path, title, desc, body, active):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(doc)
 
+def photo_art(slug):
+    return f'<div class="art photo" style="background-image:url(/assets/photos/{PH[slug][0]["small"]})"></div>' if PH.get(slug) else art("hills")
+
 # ---------------- Home ----------------
 home = f"""<section class="hero"><div class="wrap">
 <div>
 <p class="kicker">A Ryder Cup style golf weekend, spring 2027</p>
-<h1><span>48 Guys.</span><span>Two Teams.</span><span>One Great Weekend of Golf.</span></h1>
+<h1><span>48 Guys.</span><span>Two Teams.</span><span>One Great Weekend.</span></h1>
 <p>The Common Thread Cup is a Ryder Cup style weekend where you'll know a few guys walking in and leave with a lot more.</p>
-<div class="btns"><a class="btn" href="/vote/">Cast your vote</a><a class="btn ghost" href="/format/">How it works</a></div>
+<div class="btns"><a class="btn ghost" href="/format/">How it works</a><a class="btn" href="/vote/">Cast your vote</a></div>
 </div>
 <div class="logo"><img src="/assets/logo.jpg" alt="The Common Thread Cup logo: a copper ribbon looping around a flagstick and golf ball" width="900" height="600"></div>
 </div>
@@ -117,9 +120,9 @@ home = f"""<section class="hero"><div class="wrap">
 <p class="kicker">The Cup</p>
 <h2>Everything you need to know</h2>
 <div class="lcards">
-<a class="lcard" href="/format/">{(f'<div class="art photo" style="background-image:url(/assets/photos/{PH["rtj-golf-trail"][1]["small"]})"></div>' if len(PH.get("rtj-golf-trail",[]))>1 else art("mountain").replace('t-mountain','t-format'))}<div class="body"><h3>The Format</h3><p>Two teams of 24, flights by handicap, a Friday team day with an evening par 3, and Saturday singles. 60 points, 30.5 wins it.</p><span class="go">See the weekend &rarr;</span></div></a>
-<a class="lcard" href="/destinations/">{(f'<div class="art photo" style="background-image:url(/assets/photos/{PH["scottsdale"][0]["small"]})"></div>' if PH.get("scottsdale") else art("desert"))}<div class="body"><h3>Destinations</h3><p>Ten places that fit the weekend: five for early May and five for early June, with courses, lodging and costs for each.</p><span class="go">Explore destinations &rarr;</span></div></a>
-<a class="lcard" href="/join/">{art("hills").replace('t-hills','t-join')}<div class="body"><h3>Join</h3><p>How the invites work, what you'll need before the trip, and the dates we're looking at.</p><span class="go">How to join &rarr;</span></div></a>
+<a class="lcard" href="/format/">{photo_art("big-cedar")}<div class="body"><h3>The Format</h3><p>Two teams of 24, flights by handicap, a Friday team day with an evening par 3, and Saturday singles. 60 points, 30.5 wins it.</p><span class="go">See the weekend &rarr;</span></div></a>
+<a class="lcard" href="/destinations/">{photo_art("scottsdale")}<div class="body"><h3>Destinations</h3><p>Ten places that fit the weekend: five for early May and five for early June, with courses, lodging and costs for each.</p><span class="go">Explore destinations &rarr;</span></div></a>
+<a class="lcard" href="/join/">{photo_art("bend")}<div class="body"><h3>Join</h3><p>How the invites work, what you'll need before the trip, and the dates we're looking at.</p><span class="go">How to join &rarr;</span></div></a>
 </div>
 </div></section>
 <section class="band dark sec"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
@@ -131,8 +134,7 @@ page("/", None, "48 guys, two teams, one great weekend of golf. A Ryder Cup styl
 
 # ---------------- Format ----------------
 fmt = """<section class="phead"><div class="wrap">
-<p class="kicker">The Format</p>
-<h1>Ryder Cup rules, weekend-warrior handicaps</h1>
+<h1>Modified Ryder Cup Rules</h1>
 <p>Everything is net match play off handicaps. Every match is worth a point, and a halved match is worth half.</p>
 </div></section>
 <section class="band sec"><div class="wrap">
@@ -144,25 +146,25 @@ fmt = """<section class="phead"><div class="wrap">
 <li><em>Evening</em>Captains are picked and we have a welcome dinner</li>
 <li><em>Night</em>Live team draft, with a draft card and fun fact for every player</li></ul></div>
 <div class="day"><header><b>Friday</b><span>Team day</span></header><ul>
-<li><em>Round 1, front nine</em>2-man scramble<i class="ip">12 points</i></li>
-<li><em>Round 1, back nine</em>Shamble<i class="ip">12 points</i></li>
-<li><em>Evening</em>Par 3 course, two-man best ball with a new partner<i class="ip">12 points</i></li></ul>
-<div class="pts"><b>36</b>points</div></div>
+<li><em>Round 1, front nine</em>2-man scramble</li>
+<li><em>Round 1, back nine</em>Shamble</li>
+<li><em>Evening</em>Par 3 course, two-man best ball with a new partner</li></ul>
+</div>
 <div class="day"><header><b>Saturday</b><span>Singles</span></header><ul>
-<li><em>Round 2</em>24 head-to-head singles matches, paired by handicap<i class="ip">24 points</i></li>
+<li><em>Round 2</em>24 head-to-head singles matches, paired by handicap</li>
 <li><em>Night</em>Closing dinner and the Cup handed to the winners</li></ul>
-<div class="pts"><b>24</b>points</div></div>
+</div>
 <div class="day"><header><b>Sunday</b><span>Head home</span></header><ul>
 <li><em>Morning</em>Flights home. If Friday's par 3 can't happen, a quick unscored one Sunday morning for anyone with a late flight</li></ul></div>
 </div>
 </div></section>
 <section class="band tint sec"><div class="wrap">
-<h2>The formats</h2>
+<h2>Format and Points Breakdown</h2>
 <div class="fmts">
-<div class="fmt"><h3>2-man scramble</h3><div class="when">Friday, front nine</div><p>Both hit every shot, pick the better one, and both play from there until the ball is holed.</p></div>
-<div class="fmt"><h3>Shamble</h3><div class="when">Friday, back nine</div><p>Both drive, pick the better drive, then each plays his own ball into the hole. The better net score counts.</p></div>
-<div class="fmt"><h3>Two-man best ball</h3><div class="when">Friday evening, par 3 course</div><p>Both play their own ball the whole way, and the better net score on each hole counts. Partners are redrawn, so everyone plays with someone new.</p></div>
-<div class="fmt"><h3>Singles</h3><div class="when">Saturday</div><p>One on one, net match play. Both teams' handicap lists are lined up, 1 against 1 down to 24 against 24.</p></div>
+<div class="fmt"><h3>2-man scramble</h3><div class="when">Friday, front nine</div><div class="fpts">12 points</div><p>Both hit every shot, pick the better one, and both play from there until the ball is holed.</p></div>
+<div class="fmt"><h3>Shamble</h3><div class="when">Friday, back nine</div><div class="fpts">12 points</div><p>Both drive, pick the better drive, then each plays his own ball into the hole. The better net score counts.</p></div>
+<div class="fmt"><h3>Two-man best ball</h3><div class="when">Friday evening, par 3 course</div><div class="fpts">12 points</div><p>Both play their own ball the whole way, and the better net score on each hole counts. Partners are redrawn, so everyone plays with someone new.</p></div>
+<div class="fmt"><h3>Singles</h3><div class="when">Saturday</div><div class="fpts">24 points</div><p>One on one, net match play. Both teams' handicap lists are lined up, 1 against 1 down to 24 against 24.</p></div>
 </div>
 </div></section>
 <section class="band dark sec"><div class="wrap">
