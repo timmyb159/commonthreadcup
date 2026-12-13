@@ -284,7 +284,7 @@ for lst in (MAY, JUNE):
         prev, nxt = lst[i - 1], lst[(i + 1) % len(lst)]
         gal = "".join(f'<div class="t-{d["terrain"]}" style="background:var(--g)">{lbl}</div>' for lbl in ("Photos coming soon", "", ""))
         ph = PH.get(d["slug"], [])
-        hero_art = (f'<div class="art photo" style="background-image:url(/assets/photos/{ph[0]["file"]})"></div><div class="hcredit">{credit(ph[0])}</div>' if ph else art(d["terrain"]))
+        hero_art = (f'<div class="art photo" style="background-image:url(/assets/photos/{ph[0]["file"]})"></div>{"" if ph[0].get("own") else f'<div class="hcredit">{credit(ph[0])}</div>'}' if ph else art(d["terrain"]))
         if ph[1:]:
             gal = "".join(f'<figure><img src="/assets/photos/{c["small"]}" alt="{e(d["n"])}" loading="lazy"><figcaption>{credit(c)}</figcaption></figure>' for c in ph[1:4])
             gal_html = f'<div class="gal real">{gal}</div>'
@@ -375,7 +375,7 @@ sync();}}
 page("/vote/", "Vote", "Vote for your top three Common Thread Cup destinations.", vote, "/vote/")
 
 # Photo credits
-rows = "".join(f'<li><a href="/destinations/{d["slug"]}/">{e(d["n"])}</a><ul>' + "".join(f'<li>{e(c["title"])}. {credit(c)}</li>' for c in PH.get(d["slug"], [])) + '</ul></li>' for d in D if PH.get(d["slug"]))
+rows = "".join(f'<li><a href="/destinations/{d["slug"]}/">{e(d["n"])}</a><ul>' + "".join(f'<li>{e(c["title"])}. {credit(c)}</li>' for c in PH.get(d["slug"], []) if not c.get("own")) + '</ul></li>' for d in D if PH.get(d["slug"]))
 page("/credits/", "Photo credits", "Photo credits for the Common Thread Cup site.", f'<section class="phead"><div class="wrap"><h1>Photo credits</h1><p>Photos come from Wikimedia Commons under the licenses listed. Thanks to the photographers.</p></div></section><section class="band notes sec"><div class="wrap"><ul class="credits">{rows}</ul></div></section>', "")
 
 # 404

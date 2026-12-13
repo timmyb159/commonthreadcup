@@ -1,6 +1,15 @@
 {
  "rtj-golf-trail": [
   {
+   "file": "rtj-golf-trail-main.jpg",
+   "small": "rtj-golf-trail-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
    "file": "rtj-golf-trail-2.jpg",
    "small": "rtj-golf-trail-2-sm.jpg",
    "artist": "Carol M. Highsmith",
@@ -34,6 +43,15 @@
   }
  ],
  "scottsdale": [
+  {
+   "file": "scottsdale-main.jpg",
+   "small": "scottsdale-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
   {
    "file": "scottsdale-1.jpg",
    "small": "scottsdale-1-sm.jpg",
@@ -69,6 +87,15 @@
  ],
  "san-diego": [
   {
+   "file": "san-diego-main.jpg",
+   "small": "san-diego-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
    "file": "san-diego-1.jpg",
    "small": "san-diego-1-sm.jpg",
    "artist": "Malarkey83",
@@ -103,6 +130,15 @@
  ],
  "palm-springs": [
   {
+   "file": "palm-springs-main.jpg",
+   "small": "palm-springs-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
    "file": "palm-springs-1.jpg",
    "small": "palm-springs-1-sm.jpg",
    "artist": "Supermac1961",
@@ -136,6 +172,15 @@
   }
  ],
  "st-george": [
+  {
+   "file": "st-george-main.jpg",
+   "small": "st-george-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
   {
    "file": "st-george-1.jpg",
    "small": "st-george-1-sm.jpg",
@@ -197,6 +242,15 @@
  ],
  "bend": [
   {
+   "file": "bend-main.jpg",
+   "small": "bend-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
    "file": "bend-1.jpg",
    "small": "bend-1-sm.jpg",
    "artist": "Kirt Edblom from Corvallis, Oregon, United States",
@@ -230,6 +284,15 @@
   }
  ],
  "lake-tahoe": [
+  {
+   "file": "lake-tahoe-main.jpg",
+   "small": "lake-tahoe-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
   {
    "file": "lake-tahoe-1.jpg",
    "small": "lake-tahoe-1-sm.jpg",
@@ -265,6 +328,15 @@
  ],
  "coeur-d-alene": [
   {
+   "file": "coeur-d-alene-main.jpg",
+   "small": "coeur-d-alene-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
    "file": "coeur-d-alene-1.jpg",
    "small": "coeur-d-alene-1-sm.jpg",
    "artist": "Natecation",
@@ -298,6 +370,15 @@
   }
  ],
  "bandon": [
+  {
+   "file": "bandon-main.jpg",
+   "small": "bandon-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
   {
    "file": "bandon-1.jpg",
    "small": "bandon-1-sm.jpg",
