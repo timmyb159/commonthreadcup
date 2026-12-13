@@ -245,18 +245,17 @@ def dcard(d):
             f'<div class="row2"><span class="big">{rng(d)}</span><span class="go">Details &rarr;</span></div></div></a>')
 
 def mblock(key, title, intro, lst):
-    return (f'<div class="mblock" data-month="{key}"><div class="mhead"><h2>{title}</h2><span class="small">{DATES[key]}</span></div>'
+    return (f'<div class="mblock" id="{key}" data-month="{key}"><div class="mhead"><h2>{title}</h2><span class="small">{DATES[key]}</span></div>'
             f'<p class="soft" style="max-width:72ch;margin:-6px 0 20px">{intro}</p>'
             f'<div class="dgrid">{"".join(dcard(d) for d in lst)}</div></div>')
 
-dest = f"""<section class="phead"><div class="wrap">
+dest = f"""<section class="phead fhead"><div class="wrap">
 <h1>Potential Destinations</h1>
-<p>Every option has an optional Thursday round, a Friday team round with an evening par 3, and a Saturday singles finale. The desert works in mid-May and is too hot by June. The mountains and the north are at their best in June.</p>
-<div class="filters" role="group" aria-label="Filter by month"><button aria-pressed="true" data-f="all">All 10</button><button aria-pressed="false" data-f="may">Mid-May (5)</button><button aria-pressed="false" data-f="june">Early June (5)</button></div>
+<p>Every option has an optional Thursday round, a Friday team round with an evening par 3, and a Saturday singles finale.</p>
 </div></section>
-<section class="band sec"><div class="wrap">
-{mblock("may", "Mid-May: the desert and the South", "Sunset is between about 7:30 and 8:30 PM, so the par 3 matters more in May. Scottsdale and Palm Springs have lit par 3 courses and can play after dark; the rest need a shotgun around 5 PM.", MAY)}
-{mblock("june", "Early June: the mountains, the coast and the north", "Sunset is between about 8:25 and 9:20 PM, so a 6 PM shotgun on 9 holes finishes in daylight. San Diego's Mission Bay is the only lit option in this group, and its lights run seasonally.", JUNE)}
+<section class="band sec fteams"><div class="wrap">
+{mblock("may", "Mid-May: the desert and the South", "The desert still works in mid-May and is too hot by June. Sunset is between about 7:30 and 8:30 PM, so the par 3 matters more in May. Scottsdale and Palm Springs have lit par 3 courses and can play after dark; the rest need a shotgun around 5 PM.", MAY)}
+{mblock("june", "Early June: the mountains, the coast and the north", "The mountains and the north are at their best in June. Sunset is between about 8:25 and 9:20 PM, so a 6 PM shotgun on 9 holes finishes in daylight. San Diego's Mission Bay is the only lit option in this group, and its lights run seasonally.", JUNE)}
 </div></section>
 <section class="band tint sec"><div class="wrap">
 <h2 style="margin-bottom:18px">Compare costs</h2>
@@ -272,11 +271,7 @@ dest = f"""<section class="phead"><div class="wrap">
 </ul>
 <p style="margin-top:22px"><a class="btn" href="/vote/">Vote for your top three</a></p>
 </div></section>
-<script>
-{{const bs=document.querySelectorAll('.filters button');const set=f=>{{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));document.querySelectorAll('.mblock').forEach(m=>m.hidden=f!=='all'&&m.dataset.month!==f);}};
-bs.forEach(b=>b.addEventListener('click',()=>{{set(b.dataset.f);history.replaceState(null,'',b.dataset.f==='all'?location.pathname:'#'+b.dataset.f);}}));
-const h=location.hash.slice(1);if(h==='may'||h==='june')set(h);}}
-</script>"""
+"""
 page("/destinations/", "Destinations", "Ten destination options for the Common Thread Cup, with courses, lodging and costs.", dest, "/destinations/")
 
 for lst in (MAY, JUNE):
