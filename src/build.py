@@ -187,12 +187,11 @@ fmt = """<section class="phead fhead"><div class="wrap">
 page("/format/", "The Format", "How the Common Thread Cup works: teams, flights, formats and scoring.", fmt, "/format/")
 
 # ---------------- Join ----------------
-join = f"""<section class="phead"><div class="wrap">
-<p class="kicker">Join</p>
+join = f"""<section class="phead fhead jhead"><div class="wrap">
 <h1>Everyone is one invite from everyone else</h1>
 <p>The roster grows by invitation, so every guy knows a few people walking in.</p>
 </div></section>
-<section class="band sec"><div class="wrap two">
+<section class="band sec fteams"><div class="wrap two">
 <div>
 <h2>How the invites work</h2>
 <p>It starts with a core group of six, who invite two friends each. Each of those twelve invites two more, and the first 6 guys to say yes in wave 3 each get one invite of their own. That gets us to 48 in four waves, and every guy on the roster is connected to the rest by a short chain of friends.</p>
