@@ -216,6 +216,15 @@
  ],
  "big-cedar": [
   {
+   "file": "big-cedar-main.jpg",
+   "small": "big-cedar-main-sm.jpg",
+   "artist": "",
+   "license": "",
+   "source": "",
+   "title": "",
+   "own": true
+  },
+  {
    "file": "big-cedar-1.jpg",
    "small": "big-cedar-1-sm.jpg",
    "artist": "KTrimble",
