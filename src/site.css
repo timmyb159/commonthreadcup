@@ -177,9 +177,9 @@ a{color:var(--cu2)}
 .track i{position:absolute;top:5px;height:6px;border-radius:3px;background:#8e9bb3}
 .track i.rec{background:var(--cu)}
 .row .v{font-size:14px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
-.axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em;gap:12px;font-size:13px;color:#c9d1de}
+.axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em;gap:12px;color:#c9d1de}
 .axis div{position:relative;height:18px}
-.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:13px}
 @media(max-width:600px){.row,.axis{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 6.6em;gap:8px}.row a{font-size:14px}}
 .notes ul{margin:0;padding-left:18px;max-width:90ch;color:var(--soft);font-size:15px}
 .notes li{margin:6px 0}

@@ -228,13 +228,13 @@ new ResizeObserver(draw).observe(fig);}}
 page("/join/", "Join", "How invites work for the Common Thread Cup, what you'll need, and the dates.", join, "/join/")
 
 # ---------------- Destinations ----------------
-pct = lambda v: (v - 800) / (2250 - 800) * 100
+pct = lambda v: (v - 960) / (2250 - 960) * 100
 def bars(lst):
     rows = "".join(
         f'<div class="row"><a href="/destinations/{d["slug"]}/">{e(d["n"])}{" *" if d["lit2"] else ""}</a>'
         f'<div class="track"><i class="{"rec" if d["rec"] else ""}" style="left:{pct(d["lo"]):.1f}%;width:{pct(d["hi"])-pct(d["lo"]):.1f}%"></i></div>'
         f'<div class="v">{rng(d)}</div></div>' for d in sorted(lst, key=lambda d: d["lo"] + d["hi"]))
-    ticks = "".join(f'<span style="left:{pct(t):.1f}%">{money(t)}</span>' for t in (800, 1200, 1600, 2000, 2250))
+    ticks = "".join(f'<span style="left:{pct(t):.1f}%">{money(t)}</span>' for t in (960, 1200, 1600, 2000, 2250))
     return rows + f'<div class="axis"><div></div><div>{ticks}</div><div></div></div>'
 
 def dcard(d):
