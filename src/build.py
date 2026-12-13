@@ -42,11 +42,11 @@ def art(terrain, cls="art", extra=""):
     return (f'<div class="{cls} t-{terrain}">{extra}<svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">'
             f'<path d="{a}" fill="rgba(14,26,46,.28)"/><path d="{b}" fill="rgba(14,26,46,.45)"/></svg></div>')
 
-def tags(d, month=True):
+def tags(d, month=True, lit=True):
     t = []
     if month: t.append(f'<span class="tag">{MONTH[d["month"]]}</span>')
     if d["rec"]: t.append('<span class="tag cu">Tim&rsquo;s Pick</span>')
-    if d["lit2"]: t.append('<span class="tag lt">Lit par 3</span>')
+    if lit and d["lit2"]: t.append('<span class="tag lt">Lit par 3</span>')
     return "".join(t)
 
 NAV = [("/", "Home"), ("/format/", "The Format"), ("/destinations/", "Destinations"), ("/join/", "Join")]
@@ -239,7 +239,7 @@ def bars(lst):
 
 def dcard(d):
     return (f'<a class="dcard" href="/destinations/{d["slug"]}/" data-month="{d["month"]}">'
-            + (f'<div class="art photo" style="background-image:url(/assets/photos/{PH[d["slug"]][0]["small"]})"><div class="tags">{tags(d, month=False)}</div></div>' if PH.get(d["slug"]) else art(d["terrain"], extra=f'<div class="tags">{tags(d, month=False)}</div>'))
+            + (f'<div class="art photo" style="background-image:url(/assets/photos/{PH[d["slug"]][0]["small"]})"><div class="tags">{tags(d, month=False, lit=False)}</div></div>' if PH.get(d["slug"]) else art(d["terrain"], extra=f'<div class="tags">{tags(d, month=False, lit=False)}</div>'))
             + f'<div class="body"><h3>{e(d["n"])}</h3><div class="sub">{e(d["s"])}</div>'
             f'<div class="row2"><span class="big">{rng(d)}</span><span class="go">Details &rarr;</span></div></div></a>')
 
