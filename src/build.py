@@ -145,9 +145,9 @@ fmt = """<section class="phead fhead"><div class="wrap">
 <li><em>Evening</em>Captains are picked and we have a welcome dinner</li>
 <li><em>Night</em>Live team draft with draft card for every player</li></ul></div>
 <div class="day"><header><b>Friday</b><span>Team day</span></header><ul>
-<li><em>Round 1, front nine</em>2-Man Scramble</li>
-<li><em>Round 1, back nine</em>2-Man Shamble</li>
-<li><em>Evening</em>Par 3 course, two-man best ball with a new partner</li></ul>
+<li><em>Round 1, front nine</em>Two-Man Scramble</li>
+<li><em>Round 1, back nine</em>Two-Man Shamble</li>
+<li><em>Evening</em>Par 3 course, Two-Man Best Ball with a new partner</li></ul>
 </div>
 <div class="day"><header><b>Saturday</b><span>Singles</span></header><ul>
 <li><em>Round 2</em>24 head-to-head singles matches, paired by handicap</li>
@@ -160,9 +160,9 @@ fmt = """<section class="phead fhead"><div class="wrap">
 <section class="band tint sec"><div class="wrap">
 <h2>Format and Points Breakdown</h2>
 <div class="fmts">
-<div class="fmt"><h3>2-man scramble</h3><div class="when">Friday, front nine</div><div class="fpts">12 points</div><p>Both hit every shot, pick the better one, and both play from there until the ball is holed.</p></div>
-<div class="fmt"><h3>Shamble</h3><div class="when">Friday, back nine</div><div class="fpts">12 points</div><p>Both drive, pick the better drive, then each plays his own ball into the hole. The better net score counts.</p></div>
-<div class="fmt"><h3>Two-man best ball</h3><div class="when">Friday evening, par 3 course</div><div class="fpts">12 points</div><p>Both play their own ball the whole way, and the better net score on each hole counts. Partners are redrawn, so everyone plays with someone new.</p></div>
+<div class="fmt"><h3>Two-Man Scramble</h3><div class="when">Friday, front nine</div><div class="fpts">12 points</div><p>Both hit every shot, pick the better one, and both play from there until the ball is holed.</p></div>
+<div class="fmt"><h3>Two-Man Shamble</h3><div class="when">Friday, back nine</div><div class="fpts">12 points</div><p>Both drive, pick the better drive, then each plays his own ball into the hole. The better net score counts.</p></div>
+<div class="fmt"><h3>Two-Man Best Ball</h3><div class="when">Friday evening, par 3 course</div><div class="fpts">12 points</div><p>Both play their own ball the whole way, and the better net score on each hole counts. Partners are redrawn, so everyone plays with someone new.</p></div>
 <div class="fmt"><h3>Singles</h3><div class="when">Saturday</div><div class="fpts">24 points</div><p>One on one, net match play. Both teams' handicap lists are lined up, 1 against 1 down to 24 against 24.</p></div>
 </div>
 </div></section>
@@ -298,8 +298,8 @@ for lst in (MAY, JUNE):
 <h2>The weekend here</h2>
 <ol class="itin">
 <li><div class="when">Thursday afternoon, optional</div><b>{e(d["thu"])}</b></li>
-<li><div class="when">Friday, Round 1</div><b>{e(d["fri"])}</b><p>Front nine scramble, back nine shamble. 24 points.</p></li>
-<li><div class="when">Friday evening, par 3</div><b>{e(d["p3"])}</b><p>{e(d["lit"])}. Two-man best ball, 12 points.</p></li>
+<li><div class="when">Friday, Round 1</div><b>{e(d["fri"])}</b><p>Front nine Two-Man Scramble, back nine Two-Man Shamble. 24 points.</p></li>
+<li><div class="when">Friday evening, par 3</div><b>{e(d["p3"])}</b><p>{e(d["lit"])}. Two-Man Best Ball, 12 points.</p></li>
 <li><div class="when">Saturday, singles</div><b>{e(d["sat"])}</b><p>24 singles matches. 24 points.</p></li>
 </ol>
 <h2 style="margin-top:20px">Photos</h2>
